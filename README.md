@@ -40,6 +40,7 @@ Edit `index.html` and push to `main`. GitHub Pages serves the repository
 root. To try it first, open `index.html` in a browser.
 
 Add a game card only when the game plays in a browser at its own address.
+Until then it can sit under Coming soon, as a card with no link and no picture.
 When a tool's status changes, change its status line here too.
 
 ## Licence

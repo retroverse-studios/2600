@@ -139,7 +139,11 @@ h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
   background: #000;
   image-rendering: pixelated;
 }
+.game img.art { image-rendering: auto; }
 .game-name { font-weight: 700; padding: 12px 14px 2px; }
+.soon-h { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 40px 0 14px; }
+.game.soon { border-style: dashed; }
+.game.soon:hover { border-color: var(--line); }
 .game-line { color: var(--muted); font-size: 15px; padding: 0 14px 14px; line-height: 1.45; }
 
 /* Community */
