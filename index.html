@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2600 Workbench: tools for the Atari 2600</title>
+  <meta name="description" content="Free, open source tools for the Atari 2600. Make a game without writing code, play by voice, or build a cartridge of rooms in 6502 assembly.">
+  <meta property="og:title" content="2600 Workbench: tools for the Atari 2600">
+  <meta property="og:description" content="Make a game without writing code, play by voice, or build a cartridge of rooms in 6502 assembly. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://workbench.retroverse.studio/">
+  <meta property="og:image" content="https://workbench.retroverse.studio/img/cartwright.png">
+  <link rel="canonical" href="https://workbench.retroverse.studio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top">2600 Workbench</a>
+      <div class="nav-links">
+        <a href="#tools">Tools</a>
+        <a href="#fit">How they fit</a>
+        <a href="#games">Games</a>
+        <a href="https://github.com/retroverse-studios/workbench">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <p class="eyebrow">RetroVerse Studios</p>
+      <h1>Tools for making things on the Atari&nbsp;2600.</h1>
+      <p class="sub">
+        Make a game without writing code. Play one with your voice. Write your own
+        cartridge in 6502 assembly, with the menu, the text and the picture already done.
+        Each tool is free, open source, and works on its own.
+      </p>
+      <p class="early">
+        <strong>All of it is early.</strong> Each tool below says what works today and
+        what nobody has tried yet.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="tools" aria-labelledby="tools-h">
+      <div class="container">
+        <h2 id="tools-h">Three tools</h2>
+
+        <article class="tool">
+          <figure class="tool-shot shot-wide">
+            <a href="https://michael-borck.github.io/cartwright/app/">
+              <img src="img/cartwright.png" width="1280" height="800" alt="Cartwright: a sprite editor on the left and a running Atari 2600 game on the right">
+            </a>
+          </figure>
+          <div class="tool-body">
+            <p class="tag">Make a game</p>
+            <h3>Cartwright</h3>
+            <p>
+              Draw two sprites, paint the background, and set rules on
+              "when&nbsp;...&nbsp;then&nbsp;..." cards, with score, lives and sound. Press Play and the
+              game runs on an emulated 2600 beside the editor. Download ROM gives you a
+              real 4K cartridge file for Stella or a flash cartridge.
+            </p>
+            <p>
+              When you want more, the Code tab takes batari Basic or assembly. It explains
+              the word under your pointer and tells you if a frame would roll on a real TV.
+            </p>
+            <h4>Start here</h4>
+            <ol>
+              <li><a href="https://michael-borck.github.io/cartwright/app/">Open Cartwright</a> in your browser. Nothing to install.</li>
+              <li>Draw a sprite, then paint the screen.</li>
+              <li>Add a rule card, press Play, and click the game to use the arrow keys.</li>
+              <li>Press Download ROM to keep your game.</li>
+            </ol>
+            <p class="status">Early prototype. There is a desktop app for macOS, Windows and Linux, tried on a Mac only.</p>
+            <p class="links">
+              <a class="btn" href="https://michael-borck.github.io/cartwright/app/">Open Cartwright</a>
+              <a href="https://michael-borck.github.io/cartwright/">Project page</a>
+              <a href="https://github.com/michael-borck/cartwright">Source, GPL-3.0</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="tool">
+          <figure class="tool-shot pixel">
+            <a href="https://heystella.retroverse.studio/play/">
+              <img src="img/hey-stella.png" width="640" height="424" alt="Spell Caster: a purple skull spell flies toward the player's blue wizard">
+            </a>
+          </figure>
+          <div class="tool-body">
+            <p class="tag">Play by voice</p>
+            <h3>Hey Stella</h3>
+            <p>
+              Say "left" and the console sees the joystick pushed left. A small board in the
+              joystick port does the pushing, and a game profile says what each word means
+              in each game. Homebrew authors can go further and receive whole words.
+            </p>
+            <p>
+              Spell Caster shows how. An enemy wizard casts a spell and you say the counter
+              before the timer runs out. It runs in your browser.
+            </p>
+            <h4>Start here</h4>
+            <ol>
+              <li><a href="https://heystella.retroverse.studio/play/">Play Spell Caster</a> by voice in your browser.</li>
+              <li>Try the program with typed words. With Python 3.11 or newer:
+                <pre><code>pipx install "heystella[all]"
+heystella pitfall --input text</code></pre>
+              </li>
+              <li>Build the board from the guide: an ESP32-S3, five transistors and a joystick extension cable.</li>
+            </ol>
+            <p class="status">The software works on a computer. Nobody has built the board yet, and nothing has run on a real console.</p>
+            <p class="links">
+              <a class="btn" href="https://heystella.retroverse.studio/play/">Play Spell Caster</a>
+              <a href="https://heystella.retroverse.studio/">Project page</a>
+              <a href="https://github.com/retroverse-studios/hey-stella">Source, MIT</a>
+            </p>
+          </div>
+        </article>
+
+        <article class="tool">
+          <figure class="tool-shot pixel">
+            <a href="https://hands-on-ai.retroverse.studio/">
+              <img src="img/lab-kit.png" width="640" height="424" alt="A lab room: a green triangle of triangles drawn by the chaos game, with a count of dots below">
+            </a>
+          </figure>
+          <div class="tool-body">
+            <p class="tag">Build a cartridge of rooms</p>
+            <h3>Atari lab kit</h3>
+            <p>
+              For people who write 6502 assembly. A lab cartridge is a menu and a set of
+              rooms, each room one idea you can play with. The kit gives every room a
+              96 by 80 picture, text, a cursor, the joystick, and a frame that always takes
+              262 lines.
+            </p>
+            <p>
+              It comes with a cycle-exact 6507 written in Python, so each room is tested
+              against a model of itself. Three cartridges use it: Hands-on AI Lab,
+              Hands-on Security Lab and Hands-on Algorithms Lab.
+            </p>
+            <h4>Start here</h4>
+            <ol>
+              <li>Read <a href="https://github.com/retroverse-studios/atari-lab-kit/blob/main/KIT.md">KIT.md</a>, the manual.</li>
+              <li>Copy <code>example/</code>, a whole cartridge in about 300 lines with its test.</li>
+              <li>Run <code>make test</code>. You need dasm, and Python 3 with Pillow.</li>
+            </ol>
+            <p class="status">Cartridges are the 3E format: ROM in 2K slices, with up to 32K of RAM.</p>
+            <p class="links">
+              <a class="btn" href="https://github.com/retroverse-studios/atari-lab-kit">Get the lab kit</a>
+              <a href="https://hands-on-ai.retroverse.studio/">See it in Hands-on AI Lab</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="fit" aria-labelledby="fit-h">
+      <div class="container">
+        <h2 id="fit-h">How they fit</h2>
+        <p class="lead">
+          They meet at the ROM, the cartridge file. You can use one tool and never touch
+          the others.
+        </p>
+        <div class="flow" role="img" aria-label="Cartwright and the lab kit each make a ROM. A ROM plays in Stella, in a browser, or on a console. Hey Stella turns words into joystick moves for any of them.">
+          <div class="flow-col">
+            <div class="box">Cartwright</div>
+            <div class="box">Atari lab kit</div>
+          </div>
+          <div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-col">
+            <div class="box box-rom">ROM</div>
+          </div>
+          <div class="arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow-col">
+            <div class="box">Stella</div>
+            <div class="box">A browser</div>
+            <div class="box">A real console</div>
+          </div>
+          <div class="arrow arrow-back" aria-hidden="true">&larr;</div>
+          <div class="flow-col">
+            <div class="box box-voice">Hey Stella</div>
+          </div>
+        </div>
+        <ul class="fit-notes">
+          <li>Cartwright and the lab kit both end in an ordinary cartridge file.</li>
+          <li>That file plays in the Stella emulator, in a web page, or on a console through a flash cartridge.</li>
+          <li>Hey Stella sits between the player and any of those, and turns words into joystick moves.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="games" aria-labelledby="games-h">
+      <div class="container">
+        <h2 id="games-h">Games to play</h2>
+        <p class="lead">
+          2600 games from the same workshop. Each one plays in your browser and has its
+          ROM to download.
+        </p>
+        <div class="games">
+          <a class="game" href="https://stellasevolution.retroverse.studio/">
+            <img src="img/stellas-evolution.png" width="480" height="576" alt="" loading="lazy">
+            <span class="game-name">Stella's Evolution</span>
+            <span class="game-line">A puzzle-platformer series. Stella Was Alone and Stella Was Together are release candidates.</span>
+          </a>
+          <a class="game" href="https://still-life.retroverse.studio/">
+            <img src="img/still-life.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Still Life</span>
+            <span class="game-line">Falling blocks that come alive and obey Conway's Game of Life.</span>
+          </a>
+          <a class="game" href="https://b3s23.retroverse.studio/">
+            <img src="img/b3s23.png" width="640" height="428" alt="" loading="lazy">
+            <span class="game-name">B3/S23</span>
+            <span class="game-line">Conway's Game of Life, with Red v Blue for two players or one against the console.</span>
+          </a>
+          <a class="game" href="https://manyworlds.retroverse.studio/">
+            <img src="img/many-worlds.png" width="800" height="618" alt="" loading="lazy">
+            <span class="game-name">Many Worlds</span>
+            <span class="game-line">Six small worlds. Answer left or right, and every answer costs you something.</span>
+          </a>
+          <a class="game" href="https://deep-six.retroverse.studio/">
+            <img src="img/piton.png" width="800" height="642" alt="" loading="lazy">
+            <span class="game-name">The Deep Six</span>
+            <span class="game-line">Six plain 4K cartridges, one trip through the world. Piton, the first, plays now.</span>
+          </a>
+          <a class="game" href="https://hands-on-ai.retroverse.studio/">
+            <img src="img/hands-on-ai.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Hands-on AI Lab</span>
+            <span class="game-line">Early AI ideas cut down to run on the console, with knobs to turn.</span>
+          </a>
+          <a class="game" href="https://hands-on-security.retroverse.studio/">
+            <img src="img/hands-on-security.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Hands-on Security Lab</span>
+            <span class="game-line">Security ideas to play with. Watch the console crack your password, or order a firewall's rules.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Made by <a href="https://retroverse.studio/">RetroVerse Studios</a> in Perth,
+        Western Australia. This page's source is
+        <a href="https://github.com/retroverse-studios/workbench">on GitHub</a>, MIT licence.
+      </p>
+      <p class="fine">
+        Atari and Atari 2600 are trademarks of their owner. Stella is also the name of an
+        excellent emulator. This is a hobby project with no connection to either.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
