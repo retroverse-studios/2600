@@ -142,6 +142,13 @@ h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .game-name { font-weight: 700; padding: 12px 14px 2px; }
 .game-line { color: var(--muted); font-size: 15px; padding: 0 14px 14px; line-height: 1.45; }
 
+/* Community */
+.community { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.community-h { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px; }
+.community-list { list-style: none; padding: 0; margin: 0; }
+.community-list li { margin-bottom: 14px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.community-list a { font-weight: 700; }
+
 .footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .footer p { margin: 0 0 8px; }
 .fine { font-size: 13px; }

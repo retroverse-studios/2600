@@ -1,10 +1,19 @@
-# 2600 Workbench
+# RetroVerse 2600
 
-The hub page for RetroVerse Studios' tools for the Atari 2600. It links to
-each tool, says how to start with it, and lists the games that play in a
-browser.
+The hub page for everything RetroVerse Studios makes for the Atari 2600:
+the games, which play in a browser, and the workbench, the tools for making
+your own.
 
-Live at <https://workbench.retroverse.studio/>.
+Live at <https://2600.retroverse.studio/>.
+
+## What the page holds
+
+1. **Games.** One card per game, linking to its own site.
+2. **The workbench.** The three tools, each with how to start and an honest
+   status line.
+3. **How they fit.** The tools meet at the ROM file.
+4. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
+   None of them are ours.
 
 ## The tools
 
@@ -14,7 +23,7 @@ Live at <https://workbench.retroverse.studio/>.
 | Hey Stella | Play by voice through the joystick port | [retroverse-studios/hey-stella](https://github.com/retroverse-studios/hey-stella) |
 | Atari lab kit | Build a cartridge of rooms in 6502 assembly | [retroverse-studios/atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit) |
 
-Each tool lives in its own repository. This one holds only the page.
+Each game and tool lives in its own repository. This one holds only the page.
 
 ## Files
 
@@ -30,8 +39,8 @@ Each tool lives in its own repository. This one holds only the page.
 Edit `index.html` and push to `main`. GitHub Pages serves the repository
 root. To try it first, open `index.html` in a browser.
 
-When a tool's status changes, change its "status" line here too. Each line
-says what works and what nobody has tried yet.
+Add a game card only when the game plays in a browser at its own address.
+When a tool's status changes, change its status line here too.
 
 ## Licence
 
