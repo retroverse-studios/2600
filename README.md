@@ -41,6 +41,8 @@ root. To try it first, open `index.html` in a browser.
 
 Add a game card only when the game plays in a browser at its own address.
 Until then it can sit under Coming soon, as a card with no link and no picture.
+Every game card shows a frame from the game itself, not box art, so the
+cards match. Crop it to 640 by 424, or the same shape.
 When a tool's status changes, change its status line here too.
 
 ## Licence
