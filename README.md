@@ -8,18 +8,22 @@ Live at <https://2600.retroverse.studio/>.
 
 ## What the page holds
 
-1. **Games.** One card per game, linking to its own site.
-2. **The workbench.** The three tools, each with how to start and an honest
-   status line.
+1. **Games.** One card per game, linking to its own site. The cards are in
+   groups: adventures, Game of Life games, Hands-on labs, and a last row for
+   the voice game and the games that are not finished.
+2. **The workbench.** The three tools, each with how to start and a status
+   line that says what works today.
 3. **How they fit.** The tools meet at the ROM file.
-4. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
+4. **Book and worlds.** The web book *Design the Game, Direct the AI*,
+   Cartridge Worlds, and a note on who made these and how.
+5. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
    None of them are ours.
 
 ## The tools
 
 | Tool | What it is for | Repository |
 | --- | --- | --- |
-| Cartwright | Make a game without writing code, or with batari Basic or assembly | [michael-borck/cartwright](https://github.com/michael-borck/cartwright) |
+| Cartwright | Make a game without writing code, or with batari Basic or assembly | [retroverse-studios/cartwright](https://github.com/retroverse-studios/cartwright) |
 | Hey Stella | Play by voice through the joystick port | [retroverse-studios/hey-stella](https://github.com/retroverse-studios/hey-stella) |
 | Atari lab kit | Build a cartridge of rooms in 6502 assembly | [retroverse-studios/atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit) |
 
@@ -30,7 +34,8 @@ Each game and tool lives in its own repository. This one holds only the page.
 | File | What |
 | --- | --- |
 | `index.html`, `styles.css` | The page. No build step, no scripts, no outside fonts |
-| `img/` | Screenshots, copied from each project |
+| `img/` | Screenshots, copied from each project, and the hero, book and worlds pictures |
+| `art/hero.png` | The hero painting at full size. `img/hero.jpg` is made from it |
 | `favicon.svg` | The tab icon |
 | `CNAME` | The domain for GitHub Pages |
 
@@ -39,13 +44,29 @@ Each game and tool lives in its own repository. This one holds only the page.
 Edit `index.html` and push to `main`. GitHub Pages serves the repository
 root. To try it first, open `index.html` in a browser.
 
-Add a game card only when the game plays in a browser at its own address.
-Until then it can sit under Coming soon, as a card with no picture. It links
-to the project's page if it has one. Tools that are not built yet go under
+Add a game card to a group only when the game plays in a browser at its own
+address. Until then it goes in the last row with `class="game soon"`, which
+gives it a dashed border. It links to the project's page if it has one. Each
+row holds three cards, so a group reads best with three or six. Tools that are not built yet go under
 Coming soon in the workbench.
 Every game card shows a frame from the game itself, not box art, so the
 cards match. Crop it to 640 by 424, or the same shape.
 When a tool's status changes, change its status line here too.
+
+## The hero painting
+
+Made with a generative image model run on the author's own machine: limn,
+through SwarmUI, with the SDXL model `juggernautXL_v9`, at 1344x768, seed 88.
+The style line and the method are the ones in Wake Diver's `art/README.md`.
+
+    STYLE="1981 vintage video game box art, epic airbrushed painting, rich saturated gouache and airbrush, 1980s pulp adventure illustration, no text"
+    NEG="text, letters, numbers, words, typography, logo, watermark, signature, frame, border, photo, 3d render, anime, cartoon, blurry, room, indoors, carpet"
+    limn -m juggernautXL_v9 -s 1344x768 --seed 88 --negative "$NEG" -o art/hero.png "$STYLE, a colossal old wood cabinet television set standing like a monument on a vast plain at dusk on the right of the picture, its huge glowing screen a window onto a bright blue ocean with a yellow submarine, light from the screen pouring out across the ground in bands of yellow orange green and blue, a tiny lone figure with a joystick standing before it seen from behind, enormous starry sky, distant mesas, the left side of the picture dark open sky, immense scale, dramatic light"
+
+The painting does not match the prompt: the screen shows a figure on a green
+plain, and there is no submarine. `img/hero.jpg` is the same picture saved
+as a JPEG. `img/book.jpg` is the book's cover and `img/worlds.jpg` is the
+Cartridge Worlds map, both made smaller.
 
 ## Licence
 

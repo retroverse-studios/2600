@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RetroVerse 2600: games and tools for the Atari 2600</title>
-  <meta name="description" content="New games for the Atari 2600 that play in your browser, and free, open source tools for making your own.">
+  <meta name="description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and a book about how they were made.">
   <meta property="og:title" content="RetroVerse 2600: games and tools for the Atari 2600">
-  <meta property="og:description" content="New games for the Atari 2600 that play in your browser, and free, open source tools for making your own.">
+  <meta property="og:description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and a book about how they were made.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://2600.retroverse.studio/">
-  <meta property="og:image" content="https://2600.retroverse.studio/img/cartwright.png">
+  <meta property="og:image" content="https://2600.retroverse.studio/img/hero.jpg">
   <link rel="canonical" href="https://2600.retroverse.studio/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -23,7 +23,7 @@
       <div class="nav-links">
         <a href="#games">Games</a>
         <a href="#tools">Workbench</a>
-        <a href="#fit">How they fit</a>
+        <a href="#read">Book and worlds</a>
         <a href="#community">Community</a>
         <a href="https://github.com/retroverse-studios/2600">GitHub</a>
       </div>
@@ -31,18 +31,18 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="container">
-      <p class="eyebrow">RetroVerse Studios</p>
-      <h1>Games and tools for the Atari&nbsp;2600.</h1>
+    <div class="container hero-inner">
+      <p class="eyebrow">RetroVerse Studios &middot; Atari 2600</p>
+      <h1>New cartridges for a console from&nbsp;1977</h1>
       <p class="sub">
-        New games for a console from 1977, and every one plays in your browser. Then
-        the tools for making your own: build a game without writing code, play one with
-        your voice, or write a cartridge in 6502 assembly with the menu, the text and the
-        picture already done.
+        Every game here plays in your browser. Most have a ROM for Stella or a real
+        console, and a manual. Then come the tools for making your own, and a book
+        about how these were made.
       </p>
-      <p class="early">
-        <strong>All of it is early.</strong> Each tool says what works today and what
-        nobody has tried yet.
+      <p class="hero-links">
+        <a class="btn" href="#games">Play the games</a>
+        <a class="btn btn-ghost" href="#tools">Make your own</a>
+        <a class="btn btn-ghost" href="#read">Read the book</a>
       </p>
     </div>
   </header>
@@ -50,17 +50,51 @@
   <main>
     <section class="section" id="games" aria-labelledby="games-h">
       <div class="container">
-        <h2 id="games-h">Games to play</h2>
+        <p class="kicker">Games to play</p>
+        <h2 id="games-h">Pick a cartridge</h2>
         <p class="lead">
-          Each one plays in your browser. Most have a ROM to download for Stella or a
-          real console, and a manual.
+          Each picture is a frame from the game as the console draws it. Click one to
+          open the game's own page and play.
         </p>
+
+        <h3 class="group-h">Adventures</h3>
+        <p class="group-line">Places to go and things to find, from a trench under the sea to a detective's office.</p>
         <div class="games">
+          <a class="game" href="https://deep-six.retroverse.studio/">
+            <img src="img/piton.png" width="800" height="642" alt="" loading="lazy">
+            <span class="game-name">The Deep Six</span>
+            <span class="game-line">Six plain 4K cartridges, one trip through the world. Four of them play now on the landing page.</span>
+          </a>
+          <a class="game" href="https://wake-diver.retroverse.studio/">
+            <img src="img/wake-diver.png" width="448" height="350" alt="" loading="lazy">
+            <span class="game-name">Wake Diver</span>
+            <span class="game-line">A first-person maze in a flooded wreck. Find what you came for before the air runs low. A play test of three levels.</span>
+          </a>
+          <a class="game" href="https://phosphor-deep.retroverse.studio/">
+            <img src="img/phosphor-deep.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Phosphor Deep</span>
+            <span class="game-line">A roguelike in green phosphor text. Take a shard from each of six dungeons, then go down into the Deep. A prototype.</span>
+          </a>
+          <a class="game" href="https://please-go-on.retroverse.studio/">
+            <img src="img/please-go-on.png" width="560" height="520" alt="" loading="lazy">
+            <span class="game-name">Please Go On</span>
+            <span class="game-line">A detective game you play by talking. Every witness answers the way ELIZA did in 1966. The first case, The Dark Light, plays now.</span>
+          </a>
+          <a class="game" href="https://many-worlds.retroverse.studio/">
+            <img src="img/many-worlds.png" width="800" height="618" alt="" loading="lazy">
+            <span class="game-name">Many Worlds</span>
+            <span class="game-line">Six small worlds. Answer left or right, and every answer costs you something.</span>
+          </a>
           <a class="game" href="https://stellasevolution.retroverse.studio/">
             <img src="img/stella-was-alone.png" width="960" height="636" alt="" loading="lazy">
             <span class="game-name">Stella's Evolution</span>
             <span class="game-line">A puzzle-platformer series. Each game is built for a bigger cartridge of the 2600's life, from plain 4K up to ARM. The first two are release candidates.</span>
           </a>
+        </div>
+
+        <h3 class="group-h">Grown from the Game of Life</h3>
+        <p class="group-line">Three games built on John Conway's rules, where cells live or die by their neighbours.</p>
+        <div class="games">
           <a class="game" href="https://still-life.retroverse.studio/">
             <img src="img/still-life.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Still Life</span>
@@ -71,36 +105,16 @@
             <span class="game-name">B3/S23</span>
             <span class="game-line">Conway's Game of Life, with Red v Blue for two players or one against the console.</span>
           </a>
-          <a class="game" href="https://many-worlds.retroverse.studio/">
-            <img src="img/many-worlds.png" width="800" height="618" alt="" loading="lazy">
-            <span class="game-name">Many Worlds</span>
-            <span class="game-line">Six small worlds. Answer left or right, and every answer costs you something.</span>
-          </a>
-          <a class="game" href="https://deep-six.retroverse.studio/">
-            <img src="img/piton.png" width="800" height="642" alt="" loading="lazy">
-            <span class="game-name">The Deep Six</span>
-            <span class="game-line">Six plain 4K cartridges, one trip through the world. Four of them play now on the landing page.</span>
-          </a>
-          <a class="game" href="https://phosphor-deep.retroverse.studio/">
-            <img src="img/phosphor-deep.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Phosphor Deep</span>
-            <span class="game-line">A roguelike in green phosphor text. Take a shard from each of six dungeons, then go down into the Deep. A prototype.</span>
-          </a>
-          <a class="game" href="https://wake-diver.retroverse.studio/">
-            <img src="img/wake-diver.png" width="448" height="350" alt="" loading="lazy">
-            <span class="game-name">Wake Diver</span>
-            <span class="game-line">A first-person maze in a flooded wreck. Find what you came for before the air runs low. A play test of three levels.</span>
-          </a>
           <a class="game" href="https://agar.retroverse.studio/">
             <img src="img/agar.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Agar</span>
             <span class="game-line">Living patterns in jars, grown by rules like the Game of Life. Feed them, trim them, give them light, and see what lives.</span>
           </a>
-          <a class="game" href="https://please-go-on.retroverse.studio/">
-            <img src="img/please-go-on.png" width="560" height="520" alt="" loading="lazy">
-            <span class="game-name">Please Go On</span>
-            <span class="game-line">A detective game you play by talking. Every witness answers the way ELIZA did in 1966. The first case, The Dark Light, plays now.</span>
-          </a>
+        </div>
+
+        <h3 class="group-h">Hands-on labs</h3>
+        <p class="group-line">Cartridges of small rooms. Each room is one idea with knobs to turn.</p>
+        <div class="games">
           <a class="game" href="https://hands-on-ai.retroverse.studio/">
             <img src="img/hands-on-ai.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on AI Lab</span>
@@ -116,15 +130,16 @@
             <span class="game-name">Hands-on Algorithms Lab</span>
             <span class="game-line">Everyday problems and the algorithms that solve them, from sorting a shelf to queueing at the shop. Fifteen rooms in four regions.</span>
           </a>
+        </div>
+
+        <h3 class="group-h">By voice, and on the way</h3>
+        <p class="group-line">One game you play out loud, and two that are not finished. The dashed cards have no game to play yet.</p>
+        <div class="games">
           <a class="game" href="https://heystella.retroverse.studio/play/">
             <img src="img/spell-caster.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Spell Caster</span>
             <span class="game-line">A wizard duel you play out loud. Say the counter spell before the timer runs out.</span>
           </a>
-        </div>
-
-        <h3 class="soon-h">Coming soon</h3>
-        <div class="games">
           <a class="game soon" href="https://retroverse-studios.github.io/last-spur/">
             <img src="img/last-spur.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Last Spur</span>
@@ -141,14 +156,15 @@
 
     <section class="section alt" id="tools" aria-labelledby="tools-h">
       <div class="container">
-        <h2 id="tools-h">The workbench</h2>
+        <p class="kicker">The workbench</p>
+        <h2 id="tools-h">Make your own</h2>
         <p class="lead">
           Three tools for making your own. Each is free, open source, and works on its own.
         </p>
 
         <article class="tool">
           <figure class="tool-shot shot-wide">
-            <a href="https://michael-borck.github.io/cartwright/app/">
+            <a href="https://cartwright.retroverse.studio/app/">
               <img src="img/cartwright.png" width="1280" height="800" alt="Cartwright: a sprite editor on the left and a running Atari 2600 game on the right">
             </a>
           </figure>
@@ -167,16 +183,16 @@
             </p>
             <h4>Start here</h4>
             <ol>
-              <li><a href="https://michael-borck.github.io/cartwright/app/">Open Cartwright</a> in your browser. Nothing to install.</li>
+              <li><a href="https://cartwright.retroverse.studio/app/">Open Cartwright</a> in your browser. Nothing to install.</li>
               <li>Draw a sprite, then paint the screen.</li>
               <li>Add a rule card, press Play, and click the game to use the arrow keys.</li>
               <li>Press Download ROM to keep your game.</li>
             </ol>
             <p class="status">Early prototype. There is a desktop app for macOS, Windows and Linux, tried on a Mac only.</p>
             <p class="links">
-              <a class="btn" href="https://michael-borck.github.io/cartwright/app/">Open Cartwright</a>
-              <a href="https://michael-borck.github.io/cartwright/">Project page</a>
-              <a href="https://github.com/michael-borck/cartwright">Source, GPL-3.0</a>
+              <a class="btn" href="https://cartwright.retroverse.studio/app/">Open Cartwright</a>
+              <a href="https://cartwright.retroverse.studio/">Project page</a>
+              <a href="https://github.com/retroverse-studios/cartwright">Source, GPL-3.0</a>
             </p>
           </div>
         </article>
@@ -265,12 +281,13 @@ heystella pitfall --input text</code></pre>
       </div>
     </section>
 
-    <section class="section" id="fit" aria-labelledby="fit-h">
+    <section class="section alt-2" id="fit" aria-labelledby="fit-h">
       <div class="container">
-        <h2 id="fit-h">How they fit</h2>
+        <p class="kicker">How they fit</p>
+        <h2 id="fit-h">They meet at the ROM</h2>
         <p class="lead">
-          They meet at the ROM, the cartridge file. You can use one tool and never touch
-          the others.
+          The ROM is the cartridge file. You can use one tool and never touch the
+          others.
         </p>
         <div class="flow" role="img" aria-label="Cartwright and the lab kit each make a ROM. A ROM plays in Stella, in a browser, or on a console. Hey Stella turns words into joystick moves for any of them.">
           <div class="flow-col">
@@ -300,8 +317,78 @@ heystella pitfall --input text</code></pre>
       </div>
     </section>
 
+    <section class="section" id="read" aria-labelledby="read-h">
+      <div class="container">
+        <p class="kicker">Book and worlds</p>
+        <h2 id="read-h">Read, and play what you own</h2>
+        <p class="lead">
+          A book about making these games, and a second project that needs only the
+          cartridges already on your shelf.
+        </p>
+        <div class="features">
+          <article class="feature feature-book">
+            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
+              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Web book &middot; draft</p>
+              <h3>Design the Game, Direct the AI</h3>
+              <p>
+                You can describe a 2600 game in plain words and get back a ROM that runs.
+                This book is about what to ask for, and how to tell whether the result is
+                any good. It uses game theory and design theory as the words for judging
+                a game and saying what to fix.
+              </p>
+              <p>
+                Open worlds are the focus, and the cartridges on this page are the case
+                files. Free to read in a browser.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
+              </p>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-img" href="https://worlds.retroverse.studio/">
+              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Fan project</p>
+              <h3>Cartridge Worlds</h3>
+              <p>
+                Cartridges from 1977 to the 1980s, played in a new order so that together
+                they tell one story. Each world takes three to six games you may already
+                own and makes each one a chapter.
+              </p>
+              <p>
+                There is nothing to download. You bring the cartridges.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
+              </p>
+            </div>
+          </article>
+        </div>
+        <div class="maker">
+          <h3 class="group-h">Who made these, and how</h3>
+          <p>
+            I have followed the Atari 2600 scene for years, mostly from the edges:
+            reading AtariAge, playing homebrews, and trying batari Basic and a few
+            simple screens in assembly. I am not an expert on this machine. The people
+            in the next section are.
+          </p>
+          <p>
+            Working with generative AI models let me make things I could not have made
+            on my own. I reviewed, edited and approved the work. The book describes how.
+          </p>
+          <p class="sig">Michael Borck</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section alt" id="community" aria-labelledby="community-h">
       <div class="container">
+        <p class="kicker">Not ours</p>
         <h2 id="community-h">The wider 2600 community</h2>
         <p class="lead">
           None of these are ours. They are where 2600 homebrew happens, and where to go
