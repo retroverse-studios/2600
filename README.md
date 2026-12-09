@@ -72,6 +72,10 @@ plain, and there is no submarine. `img/hero.jpg` is the same picture saved
 as a JPEG. `img/book.jpg` is the book's cover and `img/worlds.jpg` is the
 Cartridge Worlds map, both made smaller.
 
+## How this is made
+
+The page, and the games and tools it lists, were made with generative AI models under Michael Borck's direction. He brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. The models wrote the code, the text and the pictures.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The screenshots belong to their projects.
