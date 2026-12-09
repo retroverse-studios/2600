@@ -8,12 +8,14 @@ Live at <https://2600.retroverse.studio/>.
 
 ## What the page holds
 
-1. **Book and worlds.** The web book *Design the Game, Direct the AI* and
-   Cartridge Worlds, as two short cards straight after the hero.
+1. **Start here.** Three short cards straight after the hero: the web book
+   *Design the Game, Direct the AI*, Cartridge Worlds, and Cartwright.
+   Cartwright is also in the workbench, with more detail.
 2. **Games.** One card per game, linking to its own site. The cards are in
    groups: adventures, Game of Life games, Hands-on labs, and a last row for
    the voice game and the games that are not finished.
-3. **The workbench.** The three tools. Each shows one paragraph, a status
+3. **The workbench.** The three tools, as three cards in a row. Each shows
+   a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
    steps to start, opens under "More, and how to start".
 4. **How they fit.** The tools meet at the ROM file.
