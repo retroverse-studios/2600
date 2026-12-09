@@ -8,15 +8,17 @@ Live at <https://2600.retroverse.studio/>.
 
 ## What the page holds
 
-1. **Games.** One card per game, linking to its own site. The cards are in
+1. **Book and worlds.** The web book *Design the Game, Direct the AI* and
+   Cartridge Worlds, as two short cards straight after the hero.
+2. **Games.** One card per game, linking to its own site. The cards are in
    groups: adventures, Game of Life games, Hands-on labs, and a last row for
    the voice game and the games that are not finished.
-2. **The workbench.** The three tools, each with how to start and a status
-   line that says what works today.
-3. **How they fit.** The tools meet at the ROM file.
-4. **Book and worlds.** The web book *Design the Game, Direct the AI*,
-   Cartridge Worlds, and a note on who made these and how.
-5. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
+3. **The workbench.** The three tools. Each shows one paragraph, a status
+   line that says what works today, and its buttons. The rest, with the
+   steps to start, opens under "More, and how to start".
+4. **How they fit.** The tools meet at the ROM file.
+5. **Who made these, and how.** A short note from the author.
+6. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
    None of them are ours.
 
 ## The tools

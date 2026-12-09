@@ -21,9 +21,9 @@
     <div class="container nav-inner">
       <a class="wordmark" href="#top">RetroVerse 2600</a>
       <div class="nav-links">
+        <a href="#read">Book and worlds</a>
         <a href="#games">Games</a>
         <a href="#tools">Workbench</a>
-        <a href="#read">Book and worlds</a>
         <a href="#community">Community</a>
         <a href="https://github.com/retroverse-studios/2600">GitHub</a>
       </div>
@@ -48,6 +48,53 @@
   </header>
 
   <main>
+    <section class="section alt section-tight" id="read" aria-labelledby="read-h">
+      <div class="container">
+        <p class="kicker">Book and worlds</p>
+        <h2 id="read-h">Read, and play what you own</h2>
+        <p class="lead">
+          A book about making these games, and a second project that needs only the
+          cartridges already on your shelf.
+        </p>
+        <div class="features">
+          <article class="feature feature-book">
+            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
+              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Web book &middot; draft</p>
+              <h3>Design the Game, Direct the AI</h3>
+              <p>
+                You can describe a 2600 game in plain words and get back a ROM that runs.
+                This book is about what to ask for, and how to tell whether the result is
+                any good. The cartridges on this page are the case files.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
+              </p>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-img" href="https://worlds.retroverse.studio/">
+              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Fan project</p>
+              <h3>Cartridge Worlds</h3>
+              <p>
+                Cartridges from 1977 to the 1980s, played in a new order so that together
+                they tell one story. There is nothing to download. You bring the
+                cartridges.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="games" aria-labelledby="games-h">
       <div class="container">
         <p class="kicker">Games to play</p>
@@ -177,17 +224,19 @@
               game runs on an emulated 2600 beside the editor. Download ROM gives you a
               real 4K cartridge file for Stella or a flash cartridge.
             </p>
+            <details class="more">
+              <summary>More, and how to start</summary>
             <p>
               When you want more, the Code tab takes batari Basic or assembly. It explains
               the word under your pointer and tells you if a frame would roll on a real TV.
             </p>
-            <h4>Start here</h4>
             <ol>
               <li><a href="https://cartwright.retroverse.studio/app/">Open Cartwright</a> in your browser. Nothing to install.</li>
               <li>Draw a sprite, then paint the screen.</li>
               <li>Add a rule card, press Play, and click the game to use the arrow keys.</li>
               <li>Press Download ROM to keep your game.</li>
             </ol>
+            </details>
             <p class="status">Early prototype. There is a desktop app for macOS, Windows and Linux, tried on a Mac only.</p>
             <p class="links">
               <a class="btn" href="https://cartwright.retroverse.studio/app/">Open Cartwright</a>
@@ -211,11 +260,12 @@
               joystick port does the pushing, and a game profile says what each word means
               in each game. Homebrew authors can go further and receive whole words.
             </p>
+            <details class="more">
+              <summary>More, and how to start</summary>
             <p>
               Spell Caster shows how. An enemy wizard casts a spell and you say the counter
               before the timer runs out. It runs in your browser.
             </p>
-            <h4>Start here</h4>
             <ol>
               <li><a href="https://heystella.retroverse.studio/play/">Play Spell Caster</a> by voice in your browser.</li>
               <li>Try the program with typed words. With Python 3.11 or newer:
@@ -224,6 +274,7 @@ heystella pitfall --input text</code></pre>
               </li>
               <li>Build the board from the guide: an ESP32-S3, five transistors and a joystick extension cable.</li>
             </ol>
+            </details>
             <p class="status">The software works on a computer. Nobody has built the board yet, and nothing has run on a real console.</p>
             <p class="links">
               <a class="btn" href="https://heystella.retroverse.studio/play/">Play Spell Caster</a>
@@ -248,17 +299,19 @@ heystella pitfall --input text</code></pre>
               96 by 80 picture, text, a cursor, the joystick, and a frame that always takes
               262 lines.
             </p>
+            <details class="more">
+              <summary>More, and how to start</summary>
             <p>
               It comes with a cycle-exact 6507 written in Python, so each room is tested
               against a model of itself. Ten cartridges use it, from the three
               Hands-on labs to Phosphor Deep, Agar and Please Go On.
             </p>
-            <h4>Start here</h4>
             <ol>
               <li>Read <a href="https://github.com/retroverse-studios/atari-lab-kit/blob/main/KIT.md">KIT.md</a>, the manual.</li>
               <li>Copy <code>example/</code>, a whole cartridge in about 300 lines with its test.</li>
               <li>Run <code>make test</code>. You need dasm, and Python 3 with Pillow.</li>
             </ol>
+            </details>
             <p class="status">Cartridges are the 3E format: ROM in 2K slices, with up to 32K of RAM.</p>
             <p class="links">
               <a class="btn" href="https://github.com/retroverse-studios/atari-lab-kit">Get the lab kit</a>
@@ -317,60 +370,10 @@ heystella pitfall --input text</code></pre>
       </div>
     </section>
 
-    <section class="section" id="read" aria-labelledby="read-h">
+    <section class="section section-tight" id="maker">
       <div class="container">
-        <p class="kicker">Book and worlds</p>
-        <h2 id="read-h">Read, and play what you own</h2>
-        <p class="lead">
-          A book about making these games, and a second project that needs only the
-          cartridges already on your shelf.
-        </p>
-        <div class="features">
-          <article class="feature feature-book">
-            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
-              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Web book &middot; draft</p>
-              <h3>Design the Game, Direct the AI</h3>
-              <p>
-                You can describe a 2600 game in plain words and get back a ROM that runs.
-                This book is about what to ask for, and how to tell whether the result is
-                any good. It uses game theory and design theory as the words for judging
-                a game and saying what to fix.
-              </p>
-              <p>
-                Open worlds are the focus, and the cartridges on this page are the case
-                files. Free to read in a browser.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img" href="https://worlds.retroverse.studio/">
-              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Fan project</p>
-              <h3>Cartridge Worlds</h3>
-              <p>
-                Cartridges from 1977 to the 1980s, played in a new order so that together
-                they tell one story. Each world takes three to six games you may already
-                own and makes each one a chapter.
-              </p>
-              <p>
-                There is nothing to download. You bring the cartridges.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
-              </p>
-            </div>
-          </article>
-        </div>
         <div class="maker">
-          <h3 class="group-h">Who made these, and how</h3>
+          <p class="kicker">Who made these, and how</p>
           <p>
             I have followed the Atari 2600 scene for years, mostly from the edges:
             reading AtariAge, playing homebrews, and trying batari Basic and a few

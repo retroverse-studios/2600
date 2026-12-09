@@ -93,6 +93,11 @@ h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .tool-body ol { margin: 0 0 16px; padding-left: 22px; }
 .tool-body li { margin-bottom: 6px; }
 .status { color: var(--muted); font-size: 15px; }
+.more { margin: 0 0 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.more summary { cursor: pointer; padding: 10px 0; color: var(--blue); font-weight: 700; }
+.more summary:hover { color: var(--yellow); }
+.more[open] summary { margin-bottom: 8px; }
+.more ol { margin-bottom: 12px; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px !important; }
 
 .btn {
@@ -168,17 +173,20 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 .game-line { color: var(--muted); font-size: 15px; padding: 0 16px 16px; line-height: 1.45; }
 
 /* Book and worlds */
+.section-tight { padding: 48px 0; }
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
-.feature-img { display: block; background: #000; height: 300px; }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+.feature-img { display: block; background: #000; min-height: 100%; }
 .feature-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.feature-book .feature-img { display: flex; justify-content: center; padding: 20px 0; background: #101016; }
-.feature-book .feature-img img { width: auto; height: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-.feature-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
-.feature-body p { margin: 0 0 12px; }
+.feature-book .feature-img { background: #101016; padding: 16px; }
+.feature-book .feature-img img { object-fit: contain; }
+.feature-body { padding: 20px 22px 22px; display: flex; flex-direction: column; }
+.feature-body h3 { font-size: 22px; }
+.feature-body p { margin: 0 0 12px; font-size: 16px; }
+@media (max-width: 520px) { .feature { grid-template-columns: 1fr; } .feature-img { height: 200px; min-height: 0; } }
 .feature-body .tag { color: var(--orange); }
 .feature-body .links { margin-top: auto !important; padding-top: 8px; }
-.maker { max-width: 62ch; margin-top: 16px; color: var(--muted); }
+.maker { max-width: 62ch; color: var(--muted); }
 .maker p { margin: 0 0 12px; }
 .maker .sig { color: var(--text); font-weight: 700; }
 @media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
