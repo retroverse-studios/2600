@@ -12,8 +12,8 @@ Live at <https://2600.retroverse.studio/>.
    *Design the Game, Direct the AI*, Cartridge Worlds, and Cartwright.
    Cartwright is also in the workbench, with more detail.
 2. **Games.** One card per game, linking to its own site. The cards are in
-   groups: adventures, Game of Life games, Hands-on labs, and a last row for
-   the voice game and the games that are not finished.
+   groups: adventures, Game of Life games, Hands-on labs, arcade and
+   management games, and a last row for the games that are not finished.
 3. **The workbench.** The three tools, as three cards in a row. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
