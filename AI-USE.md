@@ -1,0 +1,37 @@
+# How AI was used to make RetroVerse 2600
+
+Some people in the Atari 2600 scene would rather not use or support work made with AI. This page is here so they can decide with the facts in front of them.
+
+## Where the project is
+
+This repo holds one web page, the hub at <https://2600.retroverse.studio/>. It lists the studio's games and tools and links to each one. There is no game, no ROM and no program here. Each game and tool has its own repo and its own account of how it was made.
+
+## What generative AI models did
+
+- Wrote the page: [`index.html`](index.html) and [`styles.css`](styles.css), including the words on every card.
+- Wrote the README.
+- Made the hero painting. It came from a generative image model run on my own machine. The prompt and the settings are in the [README](README.md#the-hero-painting), which also says where the painting does not match the prompt.
+
+More than one model was used.
+
+The screenshots in `img/` are frames copied from each project. Those projects were made with AI help too, and each one says so in its own repo.
+
+## What I did
+
+I brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. I am a long-time watcher of the scene, not a 2600 expert.
+
+## What AI did not make
+
+The page has a section called "The wider 2600 community". Everything in it was made by other people and none of it is ours: the AtariAge forums and their programming pages, 8bitworkshop, Random Terrain's batari Basic pages, and the tools [Stella](https://stella-emu.github.io/), [Gopher2600](https://github.com/JetSetIlly/Gopher2600) and [dasm](https://github.com/dasm-assembler/dasm). They are the experts, and the page sends readers to them.
+
+The page itself uses no outside scripts and no outside fonts.
+
+## How the work is checked
+
+- This repo has no automated tests. There is no build step and nothing to compile.
+- A change can be tried by opening `index.html` in a browser before it is pushed.
+- The status line on each tool card is written by hand, so it can fall behind the tool. If you find a mistake, please [open an issue](https://github.com/retroverse-studios/2600/issues).
+
+## The project history
+
+Most commits carry a co-author line that names the model which helped. Two do not, so the git history does not mark every change an AI model wrote. Treat the whole of RetroVerse 2600 as made with AI help.

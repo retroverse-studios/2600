@@ -74,7 +74,7 @@ Cartridge Worlds map, both made smaller.
 
 ## How this is made
 
-The page, and the games and tools it lists, were made with generative AI models under Michael Borck's direction. He brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. The models wrote the code, the text and the pictures.
+The page, and the games and tools it lists, were made with generative AI models under Michael Borck's direction. He brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. The models wrote the code, the text and the pictures. [`AI-USE.md`](AI-USE.md) has the full account.
 
 ## Licence
 
