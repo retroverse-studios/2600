@@ -30,7 +30,7 @@ The page itself uses no outside scripts and no outside fonts.
 
 - This repo has no automated tests. There is no build step and nothing to compile.
 - A change can be tried by opening `index.html` in a browser before it is pushed.
-- The status line on each tool card is written by hand, so it can fall behind the tool. If you find a mistake, please [open an issue](https://github.com/retroverse-studios/2600/issues).
+- The status line on each tool card is written by hand, so it can fall behind the tool. If you find a mistake, please [open an issue](https://github.com/retroverse-studios/2600/issues) or send a pull request.
 
 ## The project history
 
