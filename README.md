@@ -55,6 +55,9 @@ row holds three cards, so a group reads best with three or six. Tools that are n
 Coming soon in the workbench.
 Every game card shows a frame from the game itself, not box art, so the
 cards match. Crop it to 640 by 424, or the same shape.
+A game with no cartridge yet has no frame to show. County Seat's card is drawn
+from a game in its Python version, and the card says so; replace it with a
+real frame when there is one.
 When a tool's status changes, change its status line here too.
 
 ## The hero painting
