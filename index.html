@@ -122,40 +122,66 @@
           open the game's own page and play.
         </p>
 
+        <form class="finder" id="finder" role="search" hidden>
+          <div class="finder-top">
+            <label class="finder-label" for="finder-q">Find a game</label>
+            <input class="finder-q" id="finder-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try western, two players, 4K, dungeon">
+            <button class="chip finder-clear" type="reset" hidden>Show all</button>
+          </div>
+          <div class="chips" role="group" aria-label="Kind of game">
+            <button class="chip" type="button" aria-pressed="false" data-genre="adventure">Adventure</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="strategy">Strategy</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="building">Building</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="management">Management</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="arcade">Arcade</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="puzzle">Puzzle</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="life">Game of Life</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="lab">Labs</button>
+          </div>
+          <div class="chips" role="group" aria-label="More filters">
+            <button class="chip" type="button" aria-pressed="false" data-players="2">Two players</button>
+            <button class="chip" type="button" aria-pressed="false" data-extras="manual">Has a manual</button>
+            <button class="chip" type="button" aria-pressed="false" data-extras="print">Things to print</button>
+            <button class="chip" type="button" aria-pressed="false" data-extras="tabletop">Board-game version</button>
+            <button class="chip" type="button" aria-pressed="false" data-status="early">Early release</button>
+          </div>
+          <p class="finder-count" id="finder-count" aria-live="polite"></p>
+        </form>
+
         <h3 class="group-h">Adventures</h3>
         <p class="group-line">Places to go and things to find, from a closing Western frontier to a detective's office.</p>
         <div class="games">
-          <a class="game" href="https://last-spur.retroverse.studio/">
+          <a class="game" href="https://last-spur.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual" data-tags="western cowboy horse riding frontier open world story mystery telegraph railway showdown quick draw map comics 64K 3E SaveKey one player 1 player single player solo  manual instructions">
             <img src="img/last-spur.png" width="640" height="384" alt="" loading="lazy">
             <span class="game-name">Last Spur</span>
             <span class="game-line">An open-world Western for the 2600 (64K 3E). Ride by mesa and camp smoke across 7 towns and the Salt Reach, where law travels only as fast as a rider or a telegraph wire. Plays now in the browser.</span>
           </a>
-          <a class="game" href="https://deep-six.retroverse.studio/">
+          <a class="game" href="https://deep-six.retroverse.studio/" data-genre="adventure arcade" data-players="1" data-status="now" data-extras="manual" data-tags="series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo  manual instructions">
             <img src="img/piton.png" width="800" height="642" alt="" loading="lazy">
             <span class="game-name">The Deep Six</span>
             <span class="game-line">Six plain 4K cartridges, one trip through the world. Four of them play now on the landing page.</span>
           </a>
-          <a class="game" href="https://wake-diver.retroverse.studio/">
+          <a class="game" href="https://wake-diver.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual print" data-tags="first person 3D maze dungeon crawler diving diver shipwreck ships underwater sea salvage air lamp chart map labels one player 1 player single player solo  manual instructions to print printable">
             <img src="img/wake-diver.png" width="448" height="350" alt="" loading="lazy">
             <span class="game-name">Wake Diver</span>
             <span class="game-line">A first-person salvage game. Dive a flooded wreck, find what you came for, and get out before the air runs low. A play test of three levels.</span>
           </a>
-          <a class="game" href="https://phosphor-deep.retroverse.studio/">
+          <a class="game" href="https://phosphor-deep.retroverse.studio/" data-genre="adventure" data-players="1" data-status="early" data-extras="manual" data-tags="roguelike rogue RPG dungeon crawler monsters text characters ASCII turn-based green screen map 32K 3E one player 1 player single player solo early release early build manual instructions">
             <img src="img/phosphor-deep.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Phosphor Deep</span>
             <span class="game-line">A roguelike in green phosphor text. Take a shard from each of six dungeons, then go down into the Deep. A prototype.</span>
           </a>
-          <a class="game" href="https://please-go-on.retroverse.studio/">
+          <a class="game" href="https://please-go-on.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="print" data-tags="detective mystery crime case talking conversation chatbot text ELIZA witnesses questions lighthouse story box label poster one player 1 player single player solo  to print printable">
             <img src="img/please-go-on.png" width="560" height="520" alt="" loading="lazy">
             <span class="game-name">Please Go On</span>
             <span class="game-line">A detective game you play by talking. Every witness answers the way ELIZA did in 1966. The first case, The Dark Light, plays now.</span>
           </a>
-          <a class="game" href="https://many-worlds.retroverse.studio/">
+          <a class="game" href="https://many-worlds.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual" data-tags="choices decisions cards swipe left right story stories narrative kingdom cat pizza SwipeVerse one player 1 player single player solo  manual instructions">
             <img src="img/many-worlds.png" width="800" height="618" alt="" loading="lazy">
             <span class="game-name">Many Worlds</span>
             <span class="game-line">Six small worlds. Answer left or right, and every answer costs you something.</span>
           </a>
-          <a class="game" href="https://stellasevolution.retroverse.studio/">
+          <a class="game" href="https://stellasevolution.retroverse.studio/" data-genre="puzzle" data-players="1 2" data-status="early" data-extras="manual" data-tags="platformer platform jumping series four games Stella Was Alone Stella Was Together co-op 4K 8K 32K ARM release candidate one or two players 1 player 2 players two-player multiplayer early release early build manual instructions">
             <img src="img/stella-was-alone.png" width="960" height="636" alt="" loading="lazy">
             <span class="game-name">Stella's Evolution</span>
             <span class="game-line">A puzzle-platformer series. Each game is built for a bigger cartridge of the 2600's life, from plain 4K up to ARM. The first two are release candidates.</span>
@@ -165,17 +191,17 @@
         <h3 class="group-h">Grown from the Game of Life</h3>
         <p class="group-line">Three games built on John Conway's rules, where cells live or die by their neighbours.</p>
         <div class="games">
-          <a class="game" href="https://still-life.retroverse.studio/">
+          <a class="game" href="https://still-life.retroverse.studio/" data-genre="puzzle life" data-players="1 2" data-status="now" data-extras="manual" data-tags="falling blocks pieces Conway cellular automata cells side by side versus one or two players 1 player 2 players two-player multiplayer  manual instructions">
             <img src="img/still-life.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Still Life</span>
             <span class="game-line">Falling blocks that come alive and obey Conway's Game of Life.</span>
           </a>
-          <a class="game" href="https://b3s23.retroverse.studio/">
+          <a class="game" href="https://b3s23.retroverse.studio/" data-genre="life" data-players="1 2" data-status="now" data-extras="manual" data-tags="Conway cellular automata cells simulation patterns glider duel versus red blue one or two players 1 player 2 players two-player multiplayer  manual instructions">
             <img src="img/b3s23.png" width="640" height="428" alt="" loading="lazy">
             <span class="game-name">B3/S23</span>
             <span class="game-line">Conway's Game of Life, with Red v Blue for two players or one against the console.</span>
           </a>
-          <a class="game" href="https://agar.retroverse.studio/">
+          <a class="game" href="https://agar.retroverse.studio/" data-genre="life" data-players="1" data-status="early" data-extras="" data-tags="Conway cellular automata cells simulation cultures moss mites science lab bench sandbox pet 32K one player 1 player single player solo early release early build">
             <img src="img/agar.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Agar</span>
             <span class="game-line">Living patterns in jars, grown by rules like the Game of Life. Feed them, trim them, give them light, and see what lives.</span>
@@ -185,22 +211,22 @@
         <h3 class="group-h">Hands-on labs</h3>
         <p class="group-line">Cartridges of small rooms. Each room is one idea with knobs to turn.</p>
         <div class="games">
-          <a class="game" href="https://hands-on-ai.retroverse.studio/">
+          <a class="game" href="https://hands-on-ai.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching artificial intelligence machine learning rooms islands experiments 256K 3E one player 1 player single player solo  manual instructions">
             <img src="img/hands-on-ai.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on AI Lab</span>
             <span class="game-line">Early AI ideas cut down to run on the console, with knobs to turn. Thirty-six rooms on six islands.</span>
           </a>
-          <a class="game" href="https://hands-on-security.retroverse.studio/">
+          <a class="game" href="https://hands-on-security.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching cyber security password cracking firewall rules cipher code breaking alerts attacker 128K 3E one player 1 player single player solo  manual instructions">
             <img src="img/hands-on-security.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on Security Lab</span>
             <span class="game-line">Security ideas to play with. Watch the console crack your password, or order a firewall's rules.</span>
           </a>
-          <a class="game" href="https://hands-on-algorithms.retroverse.studio/">
+          <a class="game" href="https://hands-on-algorithms.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching computer science sorting searching towers shuffling primes packing queues 128K 3E one player 1 player single player solo  manual instructions">
             <img src="img/hands-on-algorithms.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on Algorithms Lab</span>
             <span class="game-line">Everyday problems and the algorithms that solve them, from sorting a shelf to queueing at the shop. Fifteen rooms in four regions.</span>
           </a>
-          <a class="game" href="https://hands-on-ca.retroverse.studio/">
+          <a class="game" href="https://hands-on-ca.retroverse.studio/" data-genre="lab life" data-players="1" data-status="now" data-extras="manual print" data-tags="learning education teaching cellular automaton Conway Rule 30 Langton's ant sandpile Brian's Brain Wireworld forest fire music maze box label one player 1 player single player solo  manual instructions to print printable">
             <img src="img/hands-on-ca.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on CA Lab</span>
             <span class="game-line">Cellular automata: small rules that every cell follows at once. Weave Rule 30, follow Langton's ant, set a forest alight. Nine rooms on one menu.</span>
@@ -210,17 +236,17 @@
         <h3 class="group-h">Arcade and management</h3>
         <p class="group-line">Quick games against a clock, and slow ones where you keep a place open month by month.</p>
         <div class="games">
-          <a class="game" href="https://dot-and-dash.retroverse.studio/">
+          <a class="game" href="https://dot-and-dash.retroverse.studio/" data-genre="arcade adventure" data-players="1" data-status="early" data-extras="manual print" data-tags="courier delivery parcels van driving car top down overhead town open world police rival timer 8K 32K SaveKey box labels one player 1 player single player solo early release early build manual instructions to print printable">
             <img src="img/dot-and-dash.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Dot &amp; Dash</span>
             <span class="game-line">A courier game seen from above. Drive the van round a town of coloured blocks and deliver each parcel before the clock runs out. Two games play now in the browser: a quick arcade game, and an open-world game with sixty rooms, a depot, a rival firm, the police and something hidden under the town. Both are still changing.</span>
           </a>
-          <a class="game" href="https://keepers.retroverse.studio/">
+          <a class="game" href="https://keepers.retroverse.studio/" data-genre="management" data-players="1" data-status="now" data-extras="manual" data-tags="simulation sim tycoon business six games series arcade railway trains park town colony airfield planes Superchip one player 1 player single player solo  manual instructions">
             <img src="img/keepers.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Keepers</span>
             <span class="game-line">Six management games. In each you keep a place going: an arcade, a railway, a park, a town, a colony, an airfield. All six play now in the browser.</span>
           </a>
-          <a class="game" href="https://heystella.retroverse.studio/play/">
+          <a class="game" href="https://heystella.retroverse.studio/play/" data-genre="arcade" data-players="1" data-status="now" data-extras="" data-tags="voice speech speak talking microphone wizard magic spells duel Hey Stella one player 1 player single player solo">
             <img src="img/spell-caster.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Spell Caster</span>
             <span class="game-line">A wizard duel you play out loud. Say the counter spell before the timer runs out.</span>
@@ -230,17 +256,17 @@
         <h3 class="group-h">Building and strategy</h3>
         <p class="group-line">Empty land to fill: one town to raise alone, and two games where a rival is building towards you.</p>
         <div class="games">
-          <a class="game" href="https://lot-and-block.retroverse.studio/">
+          <a class="game" href="https://lot-and-block.retroverse.studio/" data-genre="building management" data-players="1" data-status="early" data-extras="manual print" data-tags="city builder town planning simulation sim roads lots power tax services fire flood 3D printer tiles box label 32K one player 1 player single player solo early release early build manual instructions to print printable">
             <img src="img/lot-and-block.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Lot &amp; Block</span>
             <span class="game-line">A city builder. Lay roads, mark lots and build a power station on empty land, and people build the town if you give them a reason. Tax, four services, fire and flood, on a world of 64 screens. The goal is a city by year 25. It plays now in the browser, with a manual.</span>
           </a>
-          <a class="game" href="https://stake-and-claim.retroverse.studio/">
+          <a class="game" href="https://stake-and-claim.retroverse.studio/" data-genre="strategy" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="turn-based 4X explore expand claim build attack realms land territory fog of war computer rival versus hot seat pass the joystick board game 3D printer 32K 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop">
             <img src="img/stake-and-claim.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Stake &amp; Claim</span>
             <span class="game-line">A small turn-based strategy game. Two realms start in opposite corners of one land and grow towards each other: explore, claim, build and attack, one action a turn, against a rival that plans. An early release plays now in the browser, with a manual and a board-game version to print.</span>
           </a>
-          <a class="game" href="https://county-seat.retroverse.studio/">
+          <a class="game" href="https://county-seat.retroverse.studio/" data-genre="strategy building" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="RTS real-time towns houses shops works lots territory border computer rival versus five minutes board game comic box labels 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop">
             <img src="img/county-seat.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">County Seat</span>
             <span class="game-line">Two rival towns grow towards each other on one screen, in real time. You command nobody: you choose what is built, and the border does the fighting. An early release plays now in the browser, for one player against a computer rival or for two, with a manual, a box and labels to print, and a board-game version.</span>
@@ -250,7 +276,7 @@
         <h3 class="group-h">On the way</h3>
         <p class="group-line">Still being built. A dashed card has no finished cartridge yet.</p>
         <div class="games">
-          <a class="game soon" href="https://github.com/retroverse-studios/long-haul">
+          <a class="game soon" href="https://github.com/retroverse-studios/long-haul" data-genre="adventure" data-players="1" data-status="soon" data-extras="" data-tags="space trader trading ships universe galaxy open world science fiction sci-fi news 64K 3E SaveKey one player 1 player single player solo on the way coming soon unfinished">
             <img src="img/long-haul.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Long Haul</span>
             <span class="game-line">Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. A spec and test ROMs so far.</span>
@@ -506,5 +532,77 @@ heystella pitfall --input text</code></pre>
       </p>
     </div>
   </footer>
+  <script>
+  // Find a game: the search box and the chips above the game cards.
+  // With scripts off the form stays hidden and every card shows.
+  (function () {
+    var form = document.getElementById('finder');
+    if (!form) return;
+    var box = document.getElementById('finder-q');
+    var count = document.getElementById('finder-count');
+    var clear = form.querySelector('.finder-clear');
+    var chips = [].slice.call(form.querySelectorAll('.chip[aria-pressed]'));
+    var section = document.getElementById('games');
+    var grids = [].slice.call(section.querySelectorAll('.games'));
+    function norm(t) {
+      return (' ' + t + ' ').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ');
+    }
+    var cards = [].slice.call(section.querySelectorAll('.game')).map(function (el) {
+      var d = el.dataset;
+      return {
+        el: el,
+        text: norm(el.textContent + ' ' + (d.tags || '') + ' ' + (d.genre || '')),
+        genre: (d.genre || '').split(' '),
+        players: (d.players || '').split(' '),
+        extras: (d.extras || '').split(' '),
+        status: d.status || ''
+      };
+    });
+    function pressed(key) {
+      return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true' && c.dataset[key]; })
+                  .map(function (c) { return c.dataset[key]; });
+    }
+    // Each word typed must start a word on the card. A bare number must be a whole word, so 2 does not find 2600.
+    function apply() {
+      var words = norm(box.value).split(' ').filter(Boolean);
+      var genres = pressed('genre'), players = pressed('players'), extras = pressed('extras'), status = pressed('status');
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = words.every(function (w) { return c.text.indexOf(' ' + w + (/^[0-9]+$/.test(w) ? ' ' : '')) !== -1; })
+          && (!genres.length || genres.some(function (g) { return c.genre.indexOf(g) !== -1; }))
+          && players.every(function (p) { return c.players.indexOf(p) !== -1; })
+          && extras.every(function (x) { return c.extras.indexOf(x) !== -1; })
+          && status.every(function (x) { return c.status === x; });
+        c.el.hidden = !ok;
+        if (ok) shown++;
+      });
+      grids.forEach(function (g) {
+        var empty = !g.querySelector('.game:not([hidden])');
+        g.hidden = empty;
+        var line = g.previousElementSibling, head = line && line.previousElementSibling;
+        if (line && line.classList.contains('group-line')) line.hidden = empty;
+        if (head && head.classList.contains('group-h')) head.hidden = empty;
+      });
+      var filtering = words.length || genres.length || players.length || extras.length || status.length;
+      clear.hidden = !filtering;
+      count.textContent = !filtering ? '' : shown === 0 ? 'No game matches. Try fewer words or filters.'
+        : shown + ' of ' + cards.length + (cards.length === 1 ? ' game' : ' games');
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        apply();
+      });
+    });
+    box.addEventListener('input', apply);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('reset', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      setTimeout(apply, 0);
+    });
+    form.hidden = false;
+    apply();
+  })();
+  </script>
 </body>
 </html>

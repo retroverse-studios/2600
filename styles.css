@@ -1,4 +1,4 @@
-/* RetroVerse 2600. No external fonts or scripts.
+/* RetroVerse 2600. No external fonts or outside scripts.
    Colours follow the Hey Stella page, and the display type follows
    Cartridge Worlds, so the family looks like one. */
 :root {
@@ -208,3 +208,24 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
     url(img/hero.jpg) 78% center / cover no-repeat, var(--bg); }
   .hero-inner { min-height: 0; padding-top: 56px; padding-bottom: 48px; }
 }
+
+/* Find a game: search box and filter chips. Shown only when scripts run. */
+.finder { margin: 0 0 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.finder-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 12px; }
+.finder-label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.finder-q {
+  flex: 1 1 260px; min-width: 0; padding: 9px 12px; font: inherit; font-size: 16px;
+  color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+}
+.finder-q::placeholder { color: var(--muted); opacity: 0.8; }
+.finder-q:focus-visible, .chip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip {
+  font: inherit; font-size: 14px; line-height: 1.2; padding: 6px 12px; cursor: pointer;
+  color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+}
+.chip:hover { border-color: var(--yellow); }
+.chip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: #111; font-weight: 600; }
+.finder-clear { color: var(--blue); }
+.finder-count { margin: 12px 0 0; min-height: 1.4em; font-size: 15px; color: var(--muted); }
+.finder [hidden], .games[hidden], .game[hidden], .group-h[hidden], .group-line[hidden] { display: none; }

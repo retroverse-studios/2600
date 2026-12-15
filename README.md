@@ -38,7 +38,7 @@ Each game and tool lives in its own repository. This one holds only the page.
 
 | File | What |
 | --- | --- |
-| `index.html`, `styles.css` | The page. No build step, no scripts, no outside fonts |
+| `index.html`, `styles.css` | The page. No build step, no outside fonts, and one short script at the foot of `index.html` for the game finder |
 | `img/` | Screenshots, copied from each project, and the hero, book and worlds pictures |
 | `art/hero.png` | The hero painting at full size. `img/hero.jpg` is made from it |
 | `favicon.svg` | The tab icon |
@@ -60,6 +60,26 @@ A game with no cartridge yet has no frame to show: draw its card from the
 Python version, say so on the card, and replace it with a real frame when
 there is one.
 When a tool's status changes, change its status line here too.
+
+## The game finder
+
+Above the cards are a search box and two rows of chips. The script at the foot
+of `index.html` hides the cards that do not match, and a group's heading when
+the group is empty. With scripts off the finder is not shown and every card is.
+
+The search reads a card's name, its line of text and its `data-tags`. Each
+word typed must start a word on the card. The chips read the other attributes:
+
+| Attribute | Holds |
+| --- | --- |
+| `data-genre` | One or more of `adventure strategy building management arcade puzzle life lab` |
+| `data-players` | `1`, or `1 2` |
+| `data-status` | `now`, `early` or `soon` |
+| `data-extras` | Any of `manual print tabletop` |
+| `data-tags` | Words a person might type that the card's text does not say: theme, kind of game, cartridge size |
+
+Give a new card all five, from the game's README and its own page, and change
+them when the game changes. They are written by hand, so they can fall behind.
 
 ## The hero painting
 
