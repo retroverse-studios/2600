@@ -58,6 +58,8 @@ cards match. Crop it to 640 by 424, or the same shape.
 A game with no cartridge yet has no frame to show. County Seat's card is drawn
 from a game in its Python version, and the card says so; replace it with a
 real frame when there is one.
+Stake & Claim's card is a mid-game drawn by the Python model of its screen,
+which its tests hold the cartridge to, and the card says so.
 When a tool's status changes, change its status line here too.
 
 ## The hero painting
