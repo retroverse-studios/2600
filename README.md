@@ -13,7 +13,8 @@ Live at <https://2600.retroverse.studio/>.
    Cartwright is also in the workbench, with more detail.
 2. **Games.** One card per game, linking to its own site. The cards are in
    groups: adventures, Game of Life games, Hands-on labs, arcade and
-   management games, and a last row for the games that are not finished.
+   management games, building and strategy games, and a last row for the
+   games that are not finished.
 3. **The workbench.** The three tools, as three cards in a row. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
@@ -55,11 +56,9 @@ row holds three cards, so a group reads best with three or six. Tools that are n
 Coming soon in the workbench.
 Every game card shows a frame from the game itself, not box art, so the
 cards match. Crop it to 640 by 424, or the same shape.
-A game with no cartridge yet has no frame to show. County Seat's card is drawn
-from a game in its Python version, and the card says so; replace it with a
-real frame when there is one.
-Stake & Claim's card is a mid-game drawn by the Python model of its screen,
-which its tests hold the cartridge to, and the card says so.
+A game with no cartridge yet has no frame to show: draw its card from the
+Python version, say so on the card, and replace it with a real frame when
+there is one.
 When a tool's status changes, change its status line here too.
 
 ## The hero painting
