@@ -8,6 +8,10 @@ Live at <https://2600.retroverse.studio/>.
 
 ## What the page holds
 
+The hero carries four featured games in a row at its foot, under "Four to
+start with": Last Spur, Wake Diver, County Seat and Lot & Block. To change
+the four, edit the `picks` block in `index.html`.
+
 1. **Start here.** Three short cards straight after the hero: the web book
    *Design the Game, Direct the AI*, Cartridge Worlds, and Cartwright.
    Cartwright is also in the workbench, with more detail.
