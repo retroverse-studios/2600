@@ -15,7 +15,8 @@ Live at <https://2600.retroverse.studio/>.
    groups: adventures, Game of Life games, Hands-on labs, arcade games,
    the six Keepers games, building and strategy games, and a last row for
    the games that are not finished. A series whose games stand alone, like
-   Keepers, gets a card for each game. A series that tells one story, like
+   Keepers, gets a card for each game, and so do the two Dot & Dash games,
+   which share one page. A series that tells one story, like
    The Deep Six, gets one card.
 3. **The workbench.** The three tools, as three cards in a row. Each shows
    a screenshot, a paragraph or two, a status
