@@ -21,12 +21,13 @@ the four, edit the `picks` block in `index.html`.
    the six Keepers games, building and strategy games, and a last row for
    the games that are not finished. A series whose games stand alone, like
    Keepers, gets a card for each game, and so do the two Dot & Dash games,
-   which share one page, and the two halves of Twenty-Seven Fields.
+   which share one page, and the two halves of Twenty-Seven Fields and of Mind the Walls.
    A series that tells one story, like The Deep Six, gets one card.
 3. **The workbench.** The four tools, as cards two by two. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
-   steps to start, opens under "More, and how to start".
+   steps to start, opens under "More, and how to start". Below them are the
+   patcher pages, which are also linked from each game's own page.
 4. **How they fit.** The tools meet at the ROM file.
 5. **Who made these, and how.** A short note from the author.
 6. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
