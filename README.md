@@ -21,7 +21,9 @@ the four, edit the `picks` block in `index.html`.
    the six Keepers games, building and strategy games, and a last row for
    the games that are not finished. A series whose games stand alone, like
    Keepers, gets a card for each game, and so do the two Dot & Dash games,
-   which share one page, and the two halves of Twenty-Seven Fields and of Mind the Walls.
+   which share one page. The hacks go by their own names, Tanks and Robots, and
+   link straight to their patch pages. Twenty-Seven Fields and Mind the Walls are
+   the names of the open worlds those two games inspired.
    A series that tells one story, like The Deep Six, gets one card.
 3. **The workbench.** The four tools, as cards two by two. Each shows
    a screenshot, a paragraph or two, a status
