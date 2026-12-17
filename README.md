@@ -22,7 +22,7 @@ the four, edit the `picks` block in `index.html`.
    Keepers, gets a card for each game, and so do the two Dot & Dash games,
    which share one page. A series that tells one story, like
    The Deep Six, gets one card.
-3. **The workbench.** The three tools, as three cards in a row. Each shows
+3. **The workbench.** The four tools, as cards two by two. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
    steps to start, opens under "More, and how to start".
@@ -38,6 +38,7 @@ the four, edit the `picks` block in `index.html`.
 | Cartwright | Make a game without writing code, or with batari Basic or assembly | [retroverse-studios/cartwright](https://github.com/retroverse-studios/cartwright) |
 | Hey Stella | Play by voice through the joystick port | [retroverse-studios/hey-stella](https://github.com/retroverse-studios/hey-stella) |
 | Atari lab kit | Build a cartridge of rooms in 6502 assembly | [retroverse-studios/atari-lab-kit](https://github.com/retroverse-studios/atari-lab-kit) |
+| Cartographer | Play a cartridge by itself, to test it and find a way through | [retroverse-studios/cartographer](https://github.com/retroverse-studios/cartographer) |
 
 Each game and tool lives in its own repository. This one holds only the page.
 

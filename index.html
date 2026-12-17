@@ -348,7 +348,7 @@
         <p class="kicker">The workbench</p>
         <h2 id="tools-h">Make your own</h2>
         <p class="lead">
-          Three tools for making your own. Each is free, open source, and works on its own.
+          Four tools for making your own. Each is free, open source, and works on its own.
         </p>
 
         <div class="tools">
@@ -462,14 +462,45 @@ heystella pitfall --input text</code></pre>
             </p>
           </div>
         </article>
+
+        <article class="tool">
+          <figure class="tool-shot">
+            <a href="https://cartographer.retroverse.studio/">
+              <img src="img/cartographer.png" width="640" height="424" alt="A room of Stella Was Alone with two lines drawn over it, orange and green, showing the way each shape took to its light">
+            </a>
+          </figure>
+          <div class="tool-body">
+            <p class="tag">Test a game</p>
+            <h3>Cartographer</h3>
+            <p>
+              Give it a cartridge file and it plays the game by itself. It finds the
+              controls, searches for a way through, and checks every frame is 262 lines
+              long. It can then play the same moves in a second emulator to see if the
+              two agree.
+            </p>
+            <details class="more">
+              <summary>More, and how to start</summary>
+            <p>
+              It finished all ten rooms of Stella Was Alone in one run. You tell it which
+              bytes of memory matter and what counts as finishing, and it looks for a route.
+            </p>
+            <ol>
+              <li><a href="https://cartographer.retroverse.studio/">Watch the ten routes</a> on its page.</li>
+              <li>Install it from the source. You need Node 22 or later.</li>
+              <li>Play back the Stella Was Alone run that comes with it.</li>
+            </ol>
+            </details>
+            <p class="status">A command line tool, joystick games only. It stops at the first route it finds, which is not the shortest.</p>
+            <p class="links">
+              <a class="btn" href="https://cartographer.retroverse.studio/">See what it found</a>
+              <a href="https://github.com/retroverse-studios/cartographer">Source, MIT</a>
+            </p>
+          </div>
+        </article>
         </div>
 
         <h3 class="soon-h">Coming soon</h3>
         <div class="games">
-          <div class="game soon">
-            <span class="game-name">Cartographer</span>
-            <span class="game-line">Plays a 2600 game by itself and maps what it found: every room it can reach, where a player gets stuck, and the fastest route. A spec so far, no code.</span>
-          </div>
           <a class="game soon" href="https://github.com/retroverse-studios/lockstep">
             <span class="game-name">Lockstep</span>
             <span class="game-line">How to build a 2600 game with a Python model beside it, and test the cartridge against the model move by move. An outline so far.</span>
@@ -509,7 +540,8 @@ heystella pitfall --input text</code></pre>
         <ul class="fit-notes">
           <li>Cartwright and the lab kit both end in an ordinary cartridge file.</li>
           <li>That file plays in the Stella emulator, in a web page, or on a console through a flash cartridge.</li>
-          <li>Hey Stella sits between the player and any of those, and turns words into joystick moves.</li>
+          <li>Cartographer takes the same file and plays it by itself, to test it.</li>
+          <li>Hey Stella sits between the player and Stella, a browser or a console, and turns words into joystick moves.</li>
         </ul>
       </div>
     </section>
