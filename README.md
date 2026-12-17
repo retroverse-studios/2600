@@ -17,7 +17,7 @@ the four, edit the `picks` block in `index.html`.
    Cartwright is also in the workbench, with more detail.
 2. **Games.** One card per game, linking to its own site. The cards are in
    groups: adventures, Game of Life games, Hands-on labs, arcade games,
-   bring your own cartridge (patches for a ROM the player supplies),
+   bring your own cartridge (Title Cart first, then patches for a ROM the player supplies),
    the six Keepers games, building and strategy games, and a last row for
    the games that are not finished. A series whose games stand alone, like
    Keepers, gets a card for each game, and so do the two Dot & Dash games,
