@@ -17,11 +17,12 @@ the four, edit the `picks` block in `index.html`.
    Cartwright is also in the workbench, with more detail.
 2. **Games.** One card per game, linking to its own site. The cards are in
    groups: adventures, Game of Life games, Hands-on labs, arcade games,
+   bring your own cartridge (patches for a ROM the player supplies),
    the six Keepers games, building and strategy games, and a last row for
    the games that are not finished. A series whose games stand alone, like
    Keepers, gets a card for each game, and so do the two Dot & Dash games,
-   which share one page. A series that tells one story, like
-   The Deep Six, gets one card.
+   which share one page, and the two halves of Twenty-Seven Fields.
+   A series that tells one story, like The Deep Six, gets one card.
 3. **The workbench.** The four tools, as cards two by two. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
@@ -80,7 +81,7 @@ word typed must start a word on the card. The chips read the other attributes:
 
 | Attribute | Holds |
 | --- | --- |
-| `data-genre` | One or more of `adventure strategy building management arcade puzzle life lab` |
+| `data-genre` | One or more of `adventure open-world strategy building management arcade puzzle life lab` |
 | `data-players` | `1`, or `1 2` |
 | `data-status` | `now`, `early` or `soon` |
 | `data-extras` | Any of `manual print tabletop` |
