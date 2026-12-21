@@ -4,7 +4,7 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## Where the project is
 
-This repo holds two web pages. One is the hub at <https://2600.retroverse.studio/>. It lists the studio's games and tools and links to each one. There is no game, no ROM and no program here. Each game and tool has its own repo and its own account of how it was made.
+This repo holds two web pages. One is the hub at <https://2600.retroverse.studio/>. It lists the studio's games and tools and links to each one. The other shows [a trailer for each game](https://2600.retroverse.studio/trailers.html). There is no game and no ROM here. Each game and tool has its own repo and its own account of how it was made.
 
 ## What generative AI models did
 
