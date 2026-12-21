@@ -4,11 +4,13 @@ Some people in the Atari 2600 scene would rather not use or support work made wi
 
 ## Where the project is
 
-This repo holds one web page, the hub at <https://2600.retroverse.studio/>. It lists the studio's games and tools and links to each one. There is no game, no ROM and no program here. Each game and tool has its own repo and its own account of how it was made.
+This repo holds two web pages. One is the hub at <https://2600.retroverse.studio/>. It lists the studio's games and tools and links to each one. There is no game, no ROM and no program here. Each game and tool has its own repo and its own account of how it was made.
 
 ## What generative AI models did
 
 - Wrote the page: [`index.html`](index.html) and [`styles.css`](styles.css), including the words on every card.
+- Wrote the page of trailers, [`trailers.html`](trailers.html). A small program in [Trailerwright](https://github.com/retroverse-studios/trailerwright) makes it.
+- Made the trailers. The gameplay in them is recorded from the cartridges, played by programs. The narration, paintings, music and voice were made with generative AI models. [How the trailers are made](https://trailerwright.retroverse.studio/making-trailers.html).
 - Wrote the README.
 - Made the hero painting. It came from a generative image model run on my own machine. The prompt and the settings are in the [README](README.md#the-hero-painting), which also says where the painting does not match the prompt.
 

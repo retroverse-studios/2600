@@ -51,6 +51,7 @@ Each game and tool lives in its own repository. This one holds only the page.
 | File | What |
 | --- | --- |
 | `index.html`, `styles.css` | The page. No build step, no outside fonts, and one short script at the foot of `index.html` for the game finder |
+| `trailers.html`, `trailer/`, `img/trailers/` | The page of trailers, its player and its pictures. Made by `python3 tools/gallery.py` in [Trailerwright](https://github.com/retroverse-studios/trailerwright), so change it there. The films play from the games' own sites |
 | `img/` | Screenshots, copied from each project, and the hero, book and worlds pictures |
 | `art/hero.png` | The hero painting at full size. `img/hero.jpg` is made from it |
 | `favicon.svg` | The tab icon |

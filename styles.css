@@ -250,3 +250,11 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 .finder-clear { color: var(--blue); }
 .finder-count { margin: 12px 0 0; min-height: 1.4em; font-size: 15px; color: var(--muted); }
 .finder [hidden], .games[hidden], .game[hidden], .group-h[hidden], .group-line[hidden] { display: none; }
+
+/* The page of trailers */
+.films-title { font-size: clamp(38px, 5.4vw, 64px); }
+.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px 22px; }
+.film-h { font-size: 26px; margin: 44px 0 16px; }
+.film { min-width: 0; }
+.film p { margin: 10px 2px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.films-made { margin: 48px 0 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
