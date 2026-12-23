@@ -25,14 +25,15 @@ the four, edit the `picks` block in `index.html`.
    link straight to their patch pages. Twenty-Seven Fields and Mind the Walls are
    the names of the open worlds those two games inspired.
    A series that tells one story, like The Deep Six, gets one card.
-3. **The workbench.** The four tools, as cards two by two. Each shows
+3. **Watch and listen.** Switchbox, Switchbox Radio, the All-Day Picture House, Two Voices and Third Voice: things to sit back with.
+4. **The workbench.** The four tools, as cards two by two. Each shows
    a screenshot, a paragraph or two, a status
    line that says what works today, and its buttons. The rest, with the
    steps to start, opens under "More, and how to start". Below them are the
-   converters (2600 Goggles, Picture Cart, Binary to Atari, Song to Atari, Film to Atari, the All-Day Picture House), then the patcher pages, which are also linked from each game's own page.
-4. **How they fit.** The tools meet at the ROM file.
-5. **Who made these, and how.** A short note from the author.
-6. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
+   converters (2600 Goggles, Picture Cart, Binary to Atari, Song to Atari, Film to Atari), then the patcher pages, which are also linked from each game's own page, and Hack Kit.
+5. **How they fit.** The tools meet at the ROM file.
+6. **Who made these, and how.** A short note from the author.
+7. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
    None of them are ours.
 
 ## The tools
