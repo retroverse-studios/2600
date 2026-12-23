@@ -258,3 +258,4 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 .film { min-width: 0; }
 .film p { margin: 10px 2px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .films-made { margin: 48px 0 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
+.film { scroll-margin-top: 90px; } /* a link to one trailer stops below the menu */
