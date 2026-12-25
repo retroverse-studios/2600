@@ -161,6 +161,7 @@ h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 
 /* Games */
 .group-h { font-family: var(--mono); font-size: 15px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--yellow); margin: 48px 0 4px; padding-top: 20px; border-top: 1px solid var(--line); }
+.group-h[id] { scroll-margin-top: 80px; }
 .lead + .group-h { margin-top: 8px; }
 .group-line { color: var(--muted); margin: 0 0 18px; max-width: 62ch; }
 .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
