@@ -190,7 +190,6 @@ h4 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
   image-rendering: pixelated;
 }
 .game-name { font-weight: 700; font-size: 19px; padding: 14px 16px 2px; }
-.soon-h { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 40px 0 14px; }
 .game.soon { border-style: dashed; }
 div.game.soon:hover { border-color: var(--line); transform: none; }
 .game-line { color: var(--muted); font-size: 15px; padding: 0 16px 16px; line-height: 1.45; }
@@ -210,16 +209,9 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
 .feature-body .tag { color: var(--orange); }
 .feature-body .links { margin-top: auto !important; padding-top: 8px; }
-/* The end-of-game reports: one wide panel under the three. */
-.feature-wide { margin-top: 20px; }
+/* The end-of-game reports: one wide panel. */
 .feature-wide .feature-img { height: auto; aspect-ratio: 1800 / 450; min-height: 190px; width: 100%; background: #101016; }
 .feature-wide .feature-img img { object-position: center top; }
-.feature-wide .feature-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px 40px; }
-.feature-wide h4 { margin: 0 0 8px; font-size: 17px; }
-.report-games { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
-.report-games a { display: block; padding: 5px 0; min-height: 34px; }
-.feature-body .report-note { margin: 10px 0 0; font-size: 14px; }
-@media (max-width: 860px) { .feature-wide .feature-body { grid-template-columns: minmax(0, 1fr); } .report-games a { padding: 10px 0; min-height: 44px; } }
 .maker { max-width: 62ch; color: var(--muted); }
 .maker p { margin: 0 0 12px; }
 .maker .sig { color: var(--text); font-weight: 700; }
@@ -271,3 +263,59 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 .film p { margin: 10px 2px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .films-made { margin: 48px 0 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
 .film { scroll-margin-top: 90px; } /* a link to one trailer stops below the menu */
+
+/* Four to start with: the button that deals another four. */
+.picks-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.picks-more { font: inherit; letter-spacing: 0.04em; text-transform: none; color: var(--text); background: rgba(24,24,31,0.85); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.picks-more[hidden] { display: none; }
+.picks-more:hover { border-color: var(--yellow); }
+.picks-more:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* The rest of a long group, and the finder's way out of choosing. */
+.see-all { display: block; margin: 18px 0 0; }
+.see-all[hidden] { display: none; }
+.chip-go { border-color: var(--yellow); color: var(--yellow); font-weight: 600; }
+
+/* Four in a row: watch and listen, and the converters. */
+.games-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .games-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The book, the course and the worlds. */
+.features-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .features-three { grid-template-columns: 1fr; } }
+
+/* Switchbox: its picture beside its words. */
+.feature-side { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.feature-side .feature-img { height: auto; aspect-ratio: 640 / 424; border-bottom: 0; }
+.feature-side .feature-body { padding: 26px 28px; justify-content: center; }
+.feature-side .feature-body p { font-size: 18px; }
+.feature-side .feature-body .links { margin-top: 0 !important; }
+@media (max-width: 860px) { .feature-side { grid-template-columns: minmax(0, 1fr); } .feature-side .feature-body { padding: 18px 20px 20px; } }
+
+.feature-wide { margin-top: 0; }
+.feature-wide .feature-body { display: block; }
+.feature-wide .feature-body p { max-width: 75ch; }
+
+/* A card holds a taste of the game; its page has the rest. The finder still reads every word. */
+.game-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; padding-bottom: 0; margin-bottom: 16px; }
+.group-h + .games, .group-h + .tools { margin-top: 18px; }
+
+/* The menu stays on one line. On a small screen it slides sideways. */
+.nav-links { gap: 18px; }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .nav-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-inner { gap: 4px 16px; }
+}
+
+/* On a phone a card is a row: a small picture with its words beside it. */
+@media (max-width: 520px) {
+  .games, .games-four { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .game { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .game img { grid-row: 1 / 3; width: 116px; height: 100%; aspect-ratio: auto; object-fit: contain; }
+  .game-name { font-size: 17px; padding: 10px 12px 0; }
+  .game-line { font-size: 14px; padding: 0 12px 10px; }
+  .game-line { -webkit-line-clamp: 4; padding-bottom: 0; margin-bottom: 10px; }
+  .game:not(:has(img)) { display: flex; }
+}

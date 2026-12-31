@@ -66,8 +66,9 @@ root. To try it first, open `index.html` in a browser.
 Add a game card to a group only when the game plays in a browser at its own
 address. Until then it goes in the last row with `class="game soon"`, which
 gives it a dashed border. It links to the project's page if it has one. Each
-row holds three cards, so a group reads best with three or six. Tools that are not built yet go under
-Coming soon in the workbench.
+row holds three cards, so a group reads best with three or six. A group of exactly
+four takes `class="games games-four"`, which puts them in one row. Tools that are not built yet go under
+Coming soon in Make your own.
 Every game card shows a frame from the game itself, not box art, so the
 cards match. Crop it to 640 by 424, or the same shape.
 A game with no cartridge yet has no frame to show: draw its card from the
@@ -77,7 +78,9 @@ When a tool's status changes, change its status line here too.
 
 ## The game finder
 
-Above the cards are a search box and two rows of chips. The script at the foot
+Above the cards are a search box and two rows of chips. The first row sorts games by
+what someone is after, in the same words as Switchbox: one chip can stand for several
+genres. Surprise me opens any game that plays now. The script at the foot
 of `index.html` hides the cards that do not match, and a group's heading when
 the group is empty. With scripts off the finder is not shown and every card is.
 
@@ -94,6 +97,21 @@ word typed must start a word on the card. The chips read the other attributes:
 
 Give a new card all five, from the game's README and its own page, and change
 them when the game changes. They are written by hand, so they can fall behind.
+
+## What a visitor sees first
+
+The order of the page is games, Switchbox, making your own, reports, the book, the
+community. A few things are done by the script, and the page still works without it:
+
+- **Four to start with** is dealt afresh on each visit, never two from one group. It draws
+  on cards with `data-status="now"`, and any card marked `data-featured`. Add
+  `data-featured` to an early game that is ready for a first-time visitor. With scripts
+  off, the four written in the page show.
+- **Long groups fold.** A group of five or more shows three cards, the `now` ones first,
+  with a See all button. Searching or choosing a chip looks through every card.
+- **Card text** is cut at six lines, four on a phone, so put what matters first.
+
+`sitemap.xml` lists the site's pages for search engines. Add a new page to it.
 
 ## The hero painting
 

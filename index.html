@@ -21,14 +21,14 @@
     <div class="container nav-inner">
       <a class="wordmark" href="#top">RetroVerse 2600</a>
       <div class="nav-links">
-        <a href="#read">Start here</a>
         <a href="#games">Games</a>
-        <a href="#listen">Watch &amp; listen</a>
+        <a href="#listen">Switchbox</a>
         <a href="trailers.html">Trailers</a>
-        <a href="#tools">Workbench</a>
+        <a href="#tools">Make your own</a>
+        <a href="#reports">Reports</a>
+        <a href="#read">Book</a>
         <a href="#community">Community</a>
         <a href="https://www.youtube.com/@RetroVerse2600">YouTube</a>
-        <a href="https://github.com/retroverse-studios/2600">GitHub</a>
         <a class="nav-home" href="https://retroverse.studio/">RetroVerse Studios &rarr;</a>
       </div>
     </div>
@@ -40,17 +40,16 @@
       <h1>New cartridges for a console from&nbsp;1977</h1>
       <p class="sub">
         Every game here plays in your browser. Most have a ROM for Stella or a real
-        console, and a manual. Then come the tools for making your own, and a book
-        about how these were made.
+        console, and a manual.
       </p>
       <p class="hero-links">
         <a class="btn" href="#games">Play the games</a>
+        <a class="btn btn-ghost" href="https://switchbox.retroverse.studio/">Explore in Switchbox</a>
         <a class="btn btn-ghost" href="trailers.html">Watch the trailers</a>
         <a class="btn btn-ghost" href="#tools">Make your own</a>
-        <a class="btn btn-ghost" href="#read">Read the book</a>
       </p>
-      <p class="picks-h" id="picks-h">Four to start with</p>
-      <div class="picks" role="group" aria-labelledby="picks-h">
+      <p class="picks-h"><span id="picks-h">Four to start with</span> <button class="picks-more" id="picks-more" type="button" hidden>Another four</button></p>
+      <div class="picks" id="picks" role="group" aria-labelledby="picks-h">
         <a class="pick" href="https://last-spur.retroverse.studio/">
           <img src="img/last-spur.png" width="640" height="424" alt="">
           <span class="pick-name">Last Spur</span>
@@ -76,134 +75,6 @@
   </header>
 
   <main>
-    <section class="section alt section-tight" id="read" aria-labelledby="read-h">
-      <div class="container">
-        <p class="kicker">Start here</p>
-        <h2 id="read-h">Read, replay or make</h2>
-        <p class="lead">
-          A book about making these games, a project that needs only the cartridges
-          already on your shelf, a tool for making a game of your own, a course that
-          is on its way, and what sixteen of the games give you when they end.
-        </p>
-        <div class="features">
-          <article class="feature feature-book">
-            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
-              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Web book &middot; draft</p>
-              <h3>Design the Game, Direct the AI</h3>
-              <p>
-                You can describe a 2600 game in plain words and get back a ROM that runs.
-                This book is about what to ask for, and how to tell whether the result is
-                any good. The cartridges on this page are the case files.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img" href="https://worlds.retroverse.studio/">
-              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Fan project</p>
-              <h3>Cartridge Worlds</h3>
-              <p>
-                Cartridges from 1977 to the 1980s, played in a new order so that together
-                they tell one story. There is nothing to download. You bring the
-                cartridges.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img" href="https://cartwright.retroverse.studio/app/">
-              <img src="img/cartwright.png" width="1280" height="800" alt="Cartwright: a sprite editor on the left and a running Atari 2600 game on the right" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Game maker</p>
-              <h3>Cartwright</h3>
-              <p>
-                Draw two sprites, paint the screen and set rules on cards. Press Play
-                and your game runs beside the editor. It works in a browser, with
-                nothing to install, and gives you a ROM to keep.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://cartwright.retroverse.studio/app/">Open Cartwright</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img feature-paint" href="https://first-cartridge.retroverse.studio/">
-              <img src="img/first-cartridge.jpg" width="1200" height="686" alt="Painting: a small red ghost floats out of a cartridge with a blank label and looks, worried, at an empty exercise book" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Free course &middot; coming soon</p>
-              <h3>First Cartridge</h3>
-              <p>
-                Make a small 2600 game with the help of AI, one round at a time, and learn
-                to judge what comes back. The lessons are being written. The game they
-                start from is ready to play.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://first-cartridge.retroverse.studio/">Meet the ghost</a>
-              </p>
-            </div>
-          </article>
-        </div>
-        <article class="feature feature-wide" id="reports">
-          <a class="feature-img" href="https://reports.retroverse.studio/">
-            <img src="img/reports.jpg" width="1800" height="450" alt="Five reports side by side: a voyage across the stars, an old map of an island, a winner's certificate, a postcard from Roadside and a hero's gravestone" loading="lazy">
-          </a>
-          <div class="feature-body">
-            <div>
-              <p class="tag">At the end of a game</p>
-              <h3>Finish the game, keep the story</h3>
-              <p>
-                When the game is over, ask for the report and the television draws a square code.
-                Point your phone at it, and the story of the game you just played opens as a
-                report: your town growing year by year, the chart of your voyage, a gravestone
-                for your hero, or a certificate for whoever won the party.
-              </p>
-              <p>
-                Give it a name, print it, or send a friend the link. Everything is inside the
-                code itself, so there is no account to make and nothing goes to a server.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://reports.retroverse.studio/">See the reports</a>
-              </p>
-            </div>
-            <div>
-              <h4>Sixteen games make one</h4>
-              <ul class="report-games">
-                <li><a href="https://reports.retroverse.studio/lot-and-block/samples.html">Lot &amp; Block</a></li>
-                <li><a href="https://reports.retroverse.studio/many-worlds/samples.html">Many Worlds</a></li>
-                <li><a href="https://reports.retroverse.studio/phosphor-deep/samples.html">Phosphor Deep</a></li>
-                <li><a href="https://reports.retroverse.studio/please-go-on/samples.html">Please Go On</a></li>
-                <li><a href="https://reports.retroverse.studio/wake-diver/samples.html">Wake Diver</a></li>
-                <li><a href="https://reports.retroverse.studio/long-haul/samples.html">Long Haul</a></li>
-                <li><a href="https://reports.retroverse.studio/pick-and-mix/samples.html">Pick &amp; Mix</a></li>
-                <li><a href="https://reports.retroverse.studio/points-and-crossings/samples.html">Points &amp; Crossings</a></li>
-                <li><a href="https://reports.retroverse.studio/county-seat/samples.html">County Seat</a></li>
-                <li><a href="https://reports.retroverse.studio/stake-and-claim/samples.html">Stake &amp; Claim</a></li>
-                <li><a href="https://reports.retroverse.studio/arcade/samples.html">Arcade</a></li>
-                <li><a href="https://reports.retroverse.studio/junction/samples.html">Junction</a></li>
-                <li><a href="https://reports.retroverse.studio/paddock/samples.html">Paddock</a></li>
-                <li><a href="https://reports.retroverse.studio/roadside/samples.html">Roadside</a></li>
-                <li><a href="https://reports.retroverse.studio/island/samples.html">Island</a></li>
-                <li><a href="https://reports.retroverse.studio/airfield/samples.html">Airfield</a></li>
-              </ul>
-              <p class="report-note">Each name opens some samples, from games a program played.</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="games" aria-labelledby="games-h">
       <div class="container">
         <p class="kicker">Games to play</p>
@@ -219,19 +90,15 @@
             <input class="finder-q" id="finder-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try western, two players, 4K, dungeon">
             <button class="chip finder-clear" type="reset" hidden>Show all</button>
           </div>
-          <div class="chips" role="group" aria-label="Kind of game">
-            <button class="chip" type="button" aria-pressed="false" data-genre="adventure">Adventure</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="open-world">Open world</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="strategy">Strategy</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="building">Building</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="management">Management</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="arcade">Arcade</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="puzzle">Puzzle</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="life">Game of Life</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="lab">Labs</button>
+          <div class="chips" role="group" aria-label="What are you after?">
+            <button class="chip chip-go" type="button" id="surprise">Surprise me</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="arcade">Something quick</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="adventure open-world">Somewhere to go</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="building management strategy">Something to build</button>
+            <button class="chip" type="button" aria-pressed="false" data-genre="puzzle lab life">Something to work out</button>
+            <button class="chip" type="button" aria-pressed="false" data-players="2">Two players</button>
           </div>
           <div class="chips" role="group" aria-label="More filters">
-            <button class="chip" type="button" aria-pressed="false" data-players="2">Two players</button>
             <button class="chip" type="button" aria-pressed="false" data-extras="manual">Has a manual</button>
             <button class="chip" type="button" aria-pressed="false" data-extras="print">Things to print</button>
             <button class="chip" type="button" aria-pressed="false" data-extras="tabletop">Board-game version</button>
@@ -312,7 +179,7 @@
 
         <h3 class="group-h">Hands-on labs</h3>
         <p class="group-line">Cartridges of small rooms. Each room is one idea with knobs to turn.</p>
-        <div class="games">
+        <div class="games games-four">
           <a class="game" href="https://hands-on-ai.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching artificial intelligence machine learning rooms islands experiments 256K 3E one player 1 player single player solo  manual instructions">
             <img src="img/hands-on-ai.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Hands-on AI Lab</span>
@@ -337,7 +204,7 @@
 
         <h3 class="group-h">Arcade</h3>
         <p class="group-line">A courier with a clock to beat, a run along three railway tracks, a party game, and a duel of spells you say out loud.</p>
-        <div class="games">
+        <div class="games games-four">
           <a class="game" href="https://dot-and-dash.retroverse.studio/#play" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="courier delivery parcels van driving car top down overhead town traffic timer clock night day 8K box labels one player 1 player single player solo early release early build manual instructions to print printable">
             <img src="img/dot-and-dash.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Dot &amp; Dash</span>
@@ -462,8 +329,8 @@
 
         <h3 class="group-h">Building and strategy</h3>
         <p class="group-line">Empty land to fill: one town to raise alone, and two games where a rival is building towards you. And one ship, with a loan to pay off.</p>
-        <div class="games">
-          <a class="game" href="https://lot-and-block.retroverse.studio/" data-genre="building management" data-players="1" data-status="early" data-extras="manual print" data-tags="city builder town planning simulation sim roads lots power tax services fire flood 3D printer tiles box label 32K one or two joysticks second joystick one player 1 player single player solo early release early build manual instructions to print printable report QR code">
+        <div class="games games-four">
+          <a class="game" href="https://lot-and-block.retroverse.studio/" data-featured data-genre="building management" data-players="1" data-status="early" data-extras="manual print" data-tags="city builder town planning simulation sim roads lots power tax services fire flood 3D printer tiles box label 32K one or two joysticks second joystick one player 1 player single player solo early release early build manual instructions to print printable report QR code">
             <img src="img/lot-and-block.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Lot &amp; Block</span>
             <span class="game-line">A city builder. Lay roads, mark lots and build a power station on empty land, and people build the town if you give them a reason. Tax, four services, fire and flood, on a world of 64 screens. The goal is a city by year 25. One joystick plays the whole game; plug in a second and it becomes a shortcut to the tools, the town office and the survey map. An early build plays in the browser, with a manual, a strategy guide, a book of survey maps, and a box, labels, a poster and models to print.</span>
@@ -473,7 +340,7 @@
             <span class="game-name">Stake &amp; Claim</span>
             <span class="game-line">A small turn-based strategy game. Two realms start in opposite corners of one land and grow towards each other: explore, claim, build and attack, one action a turn, against a rival that plans. An early release plays now in the browser, with a manual and a board-game version to print.</span>
           </a>
-          <a class="game" href="https://county-seat.retroverse.studio/" data-genre="strategy building" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="RTS real-time towns houses shops works lots territory border computer rival versus five minutes report card marks turning point replay slide show learn board game comic box labels 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop QR code">
+          <a class="game" href="https://county-seat.retroverse.studio/" data-featured data-genre="strategy building" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="RTS real-time towns houses shops works lots territory border computer rival versus five minutes report card marks turning point replay slide show learn board game comic box labels 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop QR code">
             <img src="img/county-seat.png" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">County Seat</span>
             <span class="game-line">Two rival towns grow towards each other on one screen, in real time. You command nobody: you choose what is built, and the border does the fighting. When a game ends, a report card says why it was won, and the Turning Point Replay shows the board again from around the month the game turned, so you can learn from it. An early release plays now in the browser, for one player against a computer rival or for two, with a manual, a box and labels to print, and a board-game version.</span>
@@ -519,17 +386,27 @@
 
     <section class="section alt" id="listen" aria-labelledby="listen-h">
       <div class="container">
-        <p class="kicker">Watch and listen</p>
-        <h2 id="listen-h">Sit back for a while</h2>
-        <p class="lead">
-          A radio station, old films, and songs.
-        </p>
-        <div class="games">
-          <a class="game" href="https://switchbox.retroverse.studio/">
-            <img src="img/switchbox.jpg" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Switchbox</span>
-            <span class="game-line">A living room from about 1977, and everything in it works. Listen to the radio, turn the dial on the television, or take a cartridge off the shelf and play it.</span>
+        <p class="kicker">Switchbox</p>
+        <h2 id="listen-h">A living room from about 1977</h2>
+        <article class="feature feature-side" id="switchbox">
+          <a class="feature-img" href="https://switchbox.retroverse.studio/">
+            <img src="img/switchbox.jpg" width="640" height="424" alt="Switchbox: a wood-panelled television, a radio and a console in a living room with patterned wallpaper" loading="lazy">
           </a>
+          <div class="feature-body">
+            <p>
+              Everything in it works. Take a cartridge off the shelf and play it, listen
+              to the radio, or turn the dial on the television. Nearly every game on this
+              page is on the shelves, and there is room for ROMs of your own.
+            </p>
+            <p class="links">
+              <a class="btn" href="https://switchbox.retroverse.studio/">Open Switchbox</a>
+              <a href="https://switchbox.retroverse.studio/#games">Go straight to the shelves</a>
+            </p>
+          </div>
+        </article>
+
+        <h3 class="group-h">Sit back for a while</h3>
+        <div class="games games-four">
           <a class="game" href="https://switchbox-radio.retroverse.studio/">
             <img src="img/switchbox-radio.jpg" width="640" height="424" alt="" loading="lazy">
             <span class="game-name">Switchbox Radio</span>
@@ -558,10 +435,32 @@
       <div class="container">
         <p class="kicker">The workbench</p>
         <h2 id="tools-h">Make your own</h2>
-        <p class="lead">
-          Four tools for making your own. Each is free, open source, and works on its own.
-        </p>
+        <h3 class="group-h" id="converters">Converters</h3>
+        <p class="group-line">Give one something you already have and see how a 2600 would show it. Your files stay on your computer. <a href="https://2600-goggles.retroverse.studio/">2600 Goggles</a> helps you choose one.</p>
+        <div class="games games-four">
+          <a class="game" href="https://picture-cart.retroverse.studio/">
+            <img src="img/picture-cart.jpg" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Picture Cart</span>
+            <span class="game-line">Your photos on a cartridge: one picture, or an album of up to 16 pages with frames, captions and a title. Add your own song and the pages change in time with it. There is a tutorial, with pictures to practise on.</span>
+          </a>
+          <a class="game" href="https://film-to-atari.retroverse.studio/">
+            <img src="img/film-to-atari.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Film to Atari</span>
+            <span class="game-line">Your own video clip on an ordinary cartridge, with its sound, in the look you pick. Or start with one of eight old films.</span>
+          </a>
+          <a class="game" href="https://song-to-atari.retroverse.studio/">
+            <img src="img/song-to-atari.jpg" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Song to Atari</span>
+            <span class="game-line">Hum a tune or open a MIDI file, and hear it on the console's two sound channels.</span>
+          </a>
+          <a class="game" href="https://binary-to-atari.retroverse.studio/">
+            <img src="img/binary-to-atari.png" width="640" height="424" alt="" loading="lazy">
+            <span class="game-name">Binary to Atari</span>
+            <span class="game-line">Any file, drawn in the console's colours and played through its sound chip.</span>
+          </a>
+        </div>
 
+        <h3 class="group-h">Workshop tools</h3>
         <div class="tools">
         <article class="tool">
           <figure class="tool-shot shot-wide">
@@ -710,34 +609,9 @@ heystella pitfall --input text</code></pre>
         </article>
         </div>
 
-        <h3 class="soon-h" id="converters">Converters</h3>
-        <p class="group-line">Give one something you already have and see how a 2600 would show it. Your files stay on your computer.</p>
-        <div class="games">
-          <a class="game" href="https://2600-goggles.retroverse.studio/">
-            <span class="game-name">2600 Goggles</span>
-            <span class="game-line">Imagine everything reached you through an Atari 2600. The front page for these tools.</span>
-          </a>
-          <a class="game" href="https://picture-cart.retroverse.studio/">
-            <span class="game-name">Picture Cart</span>
-            <span class="game-line">Your photos on a cartridge: one picture, or an album of up to 16 pages with frames, captions and a title. Add your own song and the pages change in time with it. There is a tutorial, with pictures to practise on.</span>
-          </a>
-          <a class="game" href="https://binary-to-atari.retroverse.studio/">
-            <span class="game-name">Binary to Atari</span>
-            <span class="game-line">Any file, drawn in the console's colours and played through its sound chip.</span>
-          </a>
-          <a class="game" href="https://song-to-atari.retroverse.studio/">
-            <span class="game-name">Song to Atari</span>
-            <span class="game-line">Hum a tune or open a MIDI file, and hear it on the console's two sound channels.</span>
-          </a>
-          <a class="game" href="https://film-to-atari.retroverse.studio/">
-            <span class="game-name">Film to Atari</span>
-            <span class="game-line">Your own video clip on an ordinary cartridge, with its sound, in the look you pick. Or start with one of eight old films.</span>
-          </a>
-        </div>
-
-        <h3 class="soon-h">Patchers</h3>
+        <h3 class="group-h">Patchers</h3>
         <p class="group-line">Each changes a game, in your browser. The first three work on your own ROM, and go on working offline if you download the page.</p>
-        <div class="games">
+        <div class="games games-four">
           <a class="game" href="https://title-cart.retroverse.studio/">
             <span class="game-name">Title Cart</span>
             <span class="game-line">For almost any 2K or 4K game. Add a title and a menu for the console's switches, then play it or save it.</span>
@@ -756,7 +630,7 @@ heystella pitfall --input text</code></pre>
           </a>
         </div>
 
-        <h3 class="soon-h">Coming soon</h3>
+        <h3 class="group-h">Coming soon</h3>
         <div class="games">
           <a class="game soon" href="https://github.com/retroverse-studios/lockstep">
             <span class="game-name">Lockstep</span>
@@ -799,6 +673,93 @@ heystella pitfall --input text</code></pre>
           <li>Cartographer takes the same file and plays it by itself, to test it.</li>
           <li>Hey Stella sits between the player and Stella, a browser or a console, and turns words into joystick moves.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="reports" aria-labelledby="reports-h">
+      <div class="container">
+        <p class="kicker">At the end of a game</p>
+        <h2 id="reports-h">Finish the game, keep the story</h2>
+        <article class="feature feature-wide">
+          <a class="feature-img" href="https://reports.retroverse.studio/">
+            <img src="img/reports.jpg" width="1800" height="450" alt="Five reports side by side: a voyage across the stars, an old map of an island, a winner's certificate, a postcard from Roadside and a hero's gravestone" loading="lazy">
+          </a>
+          <div class="feature-body">
+            <p>
+              In sixteen of the games, ask for the report when it is over and the television
+              draws a QR code. Point your phone at it, and the game you just played opens as
+              a report: your town growing year by year, the chart of your voyage, a gravestone
+              for your hero, or a certificate for whoever won the party.
+            </p>
+            <p>
+              Give it a name, print it, or send a friend the link. Everything is inside the
+              code itself, so there is no account to make and nothing goes to a server.
+            </p>
+            <p class="links">
+              <a class="btn" href="https://reports.retroverse.studio/">See the reports</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="read" aria-labelledby="read-h">
+      <div class="container">
+        <p class="kicker">The book</p>
+        <h2 id="read-h">Read, learn or replay</h2>
+        <div class="features features-three">
+          <article class="feature feature-book">
+            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
+              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Web book &middot; draft</p>
+              <h3>Design the Game, Direct the AI</h3>
+              <p>
+                You can describe a 2600 game in plain words and get back a ROM that runs.
+                This book is about what to ask for, and how to tell whether the result is
+                any good. The cartridges on this page are the case files.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
+              </p>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-img feature-paint" href="https://first-cartridge.retroverse.studio/">
+              <img src="img/first-cartridge.jpg" width="1200" height="686" alt="Painting: a small red ghost floats out of a cartridge with a blank label and looks, worried, at an empty exercise book" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Free course &middot; coming soon</p>
+              <h3>First Cartridge</h3>
+              <p>
+                Make a small 2600 game with the help of AI, one round at a time, and learn
+                to judge what comes back. The lessons are being written. The game they
+                start from is ready to play.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://first-cartridge.retroverse.studio/">Meet the ghost</a>
+              </p>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-img" href="https://worlds.retroverse.studio/">
+              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <p class="tag">Fan project</p>
+              <h3>Cartridge Worlds</h3>
+              <p>
+                Cartridges from 1977 to the 1980s, played in a new order so that together
+                they tell one story. There is nothing to download. You bring the
+                cartridges.
+              </p>
+              <p class="links">
+                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -893,6 +854,7 @@ heystella pitfall --input text</code></pre>
       return {
         el: el,
         text: norm(el.textContent + ' ' + (d.tags || '') + ' ' + (d.genre || '')),
+        grid: el.parentNode,
         genre: (d.genre || '').split(' '),
         players: (d.players || '').split(' '),
         extras: (d.extras || '').split(' '),
@@ -901,12 +863,34 @@ heystella pitfall --input text</code></pre>
     });
     function pressed(key) {
       return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true' && c.dataset[key]; })
-                  .map(function (c) { return c.dataset[key]; });
+                  .reduce(function (all, c) { return all.concat(c.dataset[key].split(' ')); }, []);
     }
+    // A long group shows three cards, the finished ones first, and a button for the rest.
+    // A search or a chip looks through all of them.
+    var SHOWN = 3, FOLD_OVER = 4;
+    var folds = grids.map(function (grid) {
+      var own = cards.filter(function (c) { return c.grid === grid; });
+      if (own.length <= FOLD_OVER) return null;
+      var first = own.filter(function (c) { return c.status === 'now'; })
+        .concat(own.filter(function (c) { return c.status !== 'now'; })).slice(0, SHOWN);
+      var rest = own.filter(function (c) { return first.indexOf(c) === -1; });
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'chip see-all';
+      more.textContent = 'See all ' + own.length;
+      var fold = { rest: rest, more: more, open: false };
+      more.addEventListener('click', function () {
+        fold.open = true;
+        apply();
+        rest[0].el.focus();
+      });
+      grid.insertAdjacentElement('afterend', more);
+      return fold;
+    }).filter(Boolean);
     // Each word typed must start a word on the card. A bare number must be a whole word, so 2 does not find 2600.
     function apply() {
       var words = norm(box.value).split(' ').filter(Boolean);
       var genres = pressed('genre'), players = pressed('players'), extras = pressed('extras'), status = pressed('status');
+      var filtering = words.length || genres.length || players.length || extras.length || status.length;
       var shown = 0;
       cards.forEach(function (c) {
         var ok = words.every(function (w) { return c.text.indexOf(' ' + w + (/^[0-9]+$/.test(w) ? ' ' : '')) !== -1; })
@@ -917,6 +901,11 @@ heystella pitfall --input text</code></pre>
         c.el.hidden = !ok;
         if (ok) shown++;
       });
+      folds.forEach(function (f) {
+        var folded = !filtering && !f.open;
+        f.more.hidden = !folded;
+        if (folded) f.rest.forEach(function (c) { c.el.hidden = true; });
+      });
       grids.forEach(function (g) {
         var empty = !g.querySelector('.game:not([hidden])');
         g.hidden = empty;
@@ -924,7 +913,6 @@ heystella pitfall --input text</code></pre>
         if (line && line.classList.contains('group-line')) line.hidden = empty;
         if (head && head.classList.contains('group-h')) head.hidden = empty;
       });
-      var filtering = words.length || genres.length || players.length || extras.length || status.length;
       clear.hidden = !filtering;
       count.textContent = !filtering ? '' : shown === 0 ? 'No game matches. Try fewer words or filters.'
         : shown + ' of ' + cards.length + (cards.length === 1 ? ' game' : ' games');
@@ -943,6 +931,43 @@ heystella pitfall --input text</code></pre>
     });
     form.hidden = false;
     apply();
+
+    // Surprise me: a game that is ready to play.
+    function any(list) { return list[Math.floor(Math.random() * list.length)]; }
+    document.getElementById('surprise').addEventListener('click', function () {
+      location.href = any(cards.filter(function (c) { return (c.status === 'now' || c.status === 'early') && c.genre[0]; })).el.href;
+    });
+
+    // Four to start with: finished games, or marked data-featured, one from a group, new each visit.
+    // With scripts off, the four written in the page stay.
+    var picks = document.getElementById('picks'), again = document.getElementById('picks-more'), last = [];
+    var ready = cards.filter(function (c) { return c.status === 'now' || c.el.hasAttribute('data-featured'); });
+    function deal() {
+      var four = [], pool = ready.filter(function (c) { return last.indexOf(c) === -1; });
+      while (four.length < 4 && pool.length) {
+        var c = any(pool);
+        four.push(c);
+        pool = pool.filter(function (o) { return o.grid !== c.grid; });
+      }
+      last = four;
+      picks.textContent = '';
+      four.forEach(function (c) {
+        var a = document.createElement('a'), img = document.createElement('img');
+        a.className = 'pick'; a.href = c.el.href;
+        img.src = c.el.querySelector('img').getAttribute('src'); img.width = 640; img.height = 424; img.alt = '';
+        a.appendChild(img);
+        [['pick-name', c.el.querySelector('.game-name').textContent],
+         ['pick-line', c.el.querySelector('.game-line').textContent.split(/(?<=[.!?]) /)[0]]].forEach(function (p) {
+          var s = document.createElement('span');
+          s.className = p[0]; s.textContent = p[1];
+          a.appendChild(s);
+        });
+        picks.appendChild(a);
+      });
+    }
+    again.addEventListener('click', deal);
+    again.hidden = false;
+    deal();
   })();
   </script>
 </body>
