@@ -209,6 +209,16 @@ div.game.soon:hover { border-color: var(--line); transform: none; }
 @media (max-width: 860px) { .features { grid-template-columns: 1fr; } }
 .feature-body .tag { color: var(--orange); }
 .feature-body .links { margin-top: auto !important; padding-top: 8px; }
+/* The end-of-game reports: one wide panel under the three. */
+.feature-wide { margin-top: 20px; }
+.feature-wide .feature-img { height: auto; aspect-ratio: 1800 / 450; min-height: 190px; width: 100%; background: #101016; }
+.feature-wide .feature-img img { object-position: center top; }
+.feature-wide .feature-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px 40px; }
+.feature-wide h4 { margin: 0 0 8px; font-size: 17px; }
+.report-games { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+.report-games a { display: block; padding: 5px 0; min-height: 34px; }
+.feature-body .report-note { margin: 10px 0 0; font-size: 14px; }
+@media (max-width: 860px) { .feature-wide .feature-body { grid-template-columns: minmax(0, 1fr); } .report-games a { padding: 10px 0; min-height: 44px; } }
 .maker { max-width: 62ch; color: var(--muted); }
 .maker p { margin: 0 0 12px; }
 .maker .sig { color: var(--text); font-weight: 700; }
