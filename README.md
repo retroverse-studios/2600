@@ -93,7 +93,7 @@ word typed must start a word on the card. The chips read the other attributes:
 | `data-players` | `1`, or `1 2` |
 | `data-status` | `now`, `early` or `soon` |
 | `data-extras` | Any of `manual print tabletop` |
-| `data-tags` | Words a person might type that the card's text does not say: theme, kind of game, cartridge size |
+| `data-tags` | Words a person might type that the card's text does not say: theme, kind of game, cartridge format. A size in K goes in only where it is the idea of the game (The Deep Six, Stella's Evolution) or says what a tool takes or makes |
 
 Give a new card all five, from the game's README and its own page, and change
 them when the game changes. They are written by hand, so they can fall behind.
