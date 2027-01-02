@@ -79,7 +79,7 @@ With scripts off, every card shows in the order of the list, and the search is h
 
     <script src="https://2600.retroverse.studio/bar.js" defer></script>
 
-It knows the game or tool from the page's address, so the line is the same everywhere. It does not print, and a page opened offline goes without it. `_src/bar.json` lists the sites it should know that have no card in the other lists.
+It knows the game or tool from the page's address, so the line is the same everywhere. It does not print, and a page opened offline goes without it. `_src/bar.json` lists the sites it should know that have no card in the other lists, such as the Cartridge Worlds.
 
 Some pages allow no outside scripts, because people open their own files there: Picture Cart, Song to Atari, Binary to Atari, Title Cart, and the Tanks and Robots patchers. Cartwright's page is left without one too, because Cartwright keeps people's AI keys in the browser. They carry the bar as plain HTML, from `_src/bar-plain.html`. Its last link goes to `make.html` or `change.html`.
 

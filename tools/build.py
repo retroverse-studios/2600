@@ -126,7 +126,7 @@ for name, (title, about) in PAGES.items():
 J = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 slim = [{k: v for k, v in g.items() if k not in ("genre", "size")} for g in games]
 out["data.js"] = "// Made by tools/build.py from _src/.\n" + "".join(f"window.{k} = {J(v)};\n" for k, v in (("RV_GAMES", slim), ("RV_OTHERS", others), ("RV_CATS", CATS), ("RV_POOLS", pools)))
-around = [[m["href"], [m["page"]]] for m in more + [dict(t, page="make") for t in tools] + load("bar.json") if m["page"] in ("listen", "change", "make") and ".retroverse.studio/" in m["href"]]
+around = [[m["href"], [m["page"]]] for m in more + [dict(t, page="make") for t in tools] + load("bar.json") if m["page"] in ("listen", "change", "make", "worlds") and ".retroverse.studio/" in m["href"]]
 out["bar.js"] = "// Made by tools/build.py from _src/bar.js and the lists in _src/.\n" + (SRC / "bar.js").read_text(encoding="utf-8").replace("/*GAMES*/[]", J([[g["href"], g["cats"], *([1] if g["status"] == "soon" else [])] for g in games])).replace("/*OTHERS*/[]", J(around))
 out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in ["", *(f"{n}.html" for n in PAGES if n != "index"), "trailers.html"]) + "</urlset>\n"
 

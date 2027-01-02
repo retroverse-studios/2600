@@ -6,7 +6,7 @@
   if (window.top !== window || document.getElementById('rv2600-bar')) return;
   var HUB = 'https://2600.retroverse.studio/', GAMES = /*GAMES*/[], OTHERS = /*OTHERS*/[];
   // Front pages that stand for a series or a tool, not for a game.
-  var FRONTS = { 'fortune.retroverse.studio/': 'Fortune Machines', 'hands-on-labs.retroverse.studio/': 'Hands-on labs', 'heystella.retroverse.studio/': 'make' };
+  var FRONTS = { 'fortune.retroverse.studio/': 'Fortune Machines', 'hands-on-labs.retroverse.studio/': 'Hands-on labs', 'heystella.retroverse.studio/': 'make', 'worlds.retroverse.studio/': 'worlds' };
   var name = location.hostname, at = name + location.pathname.replace(/index\.html$/, '');
   function on(list) { return list.filter(function (g) { return new URL(g[0]).hostname === name; }); }
   function find() {
@@ -22,7 +22,7 @@
   }
   var here = find(), kinds = here.reduce(function (all, g) { return all.concat(g[1]); }, []);
   var like = GAMES.concat(OTHERS).filter(function (g) {
-    return !g[2] && here.indexOf(g) < 0 && (g[1][0] in { listen: 1, make: 1, change: 1 } ? new URL(g[0]).hostname !== name : true) && g[1].some(function (k) { return kinds.indexOf(k) >= 0; });
+    return !g[2] && here.indexOf(g) < 0 && (g[1][0] in { listen: 1, make: 1, change: 1, worlds: 1 } ? new URL(g[0]).hostname !== name : true) && g[1].some(function (k) { return kinds.indexOf(k) >= 0; });
   });
   var bar = document.createElement('div'), root = bar.attachShadow({ mode: 'open' });
   bar.id = 'rv2600-bar';
