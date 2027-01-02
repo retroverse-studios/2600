@@ -1,40 +1,24 @@
 # RetroVerse 2600
 
-The hub page for everything RetroVerse Studios makes for the Atari 2600:
-the games, which play in a browser, and the workbench, the tools for making
-your own.
+The site for everything RetroVerse Studios makes for the Atari 2600: the games,
+which play in a browser, things to watch, listen to and read, and the tools for
+making your own.
 
 Live at <https://2600.retroverse.studio/>.
 
-## What the page holds
+## The pages
 
-The hero carries four featured games in a row at its foot, under "Four to
-start with": Last Spur, Wake Diver, County Seat and Lot & Block. To change
-the four, edit the `picks` block in `index.html`.
+| Page | What it holds |
+| --- | --- |
+| `index.html` | Six cards, one for each part of the site, then four games to start with, a note from the author and the wider 2600 community. Its search looks through everything |
+| `games.html` | Every game, shuffled on each visit, with pills for A to Z, by category, and one category at a time. The reports by QR code are at the foot |
+| `listen.html` | Switchbox Radio, the All-Day Picture House, Two Voices, Third Voice and the trailers |
+| `change.html` | Patchers: Title Cart, Robots, Tanks and Hack Kit |
+| `make.html` | Cartwright, Hey Stella, the Atari lab kit, Cartographer and the converters |
+| `books.html` | The web book, the course, Cartridge Worlds, beginner's books, strategy guides and hint books |
+| `trailers.html` | Every trailer. Made by [Trailerwright](https://github.com/retroverse-studios/trailerwright) |
 
-1. **Start here.** Three short cards straight after the hero: the web book
-   *Design the Game, Direct the AI*, Cartridge Worlds, and Cartwright.
-   Cartwright is also in the workbench, with more detail.
-2. **Games.** One card per game, linking to its own site. The cards are in
-   groups: adventures, Game of Life games, Hands-on labs, arcade games,
-   the Fortune Machines (NUMERON, ASTRON, ARCANON, HEXON, ESPERON, SABLON, BIORON, RUNON and BESTION), bring your own cartridge (Title Cart first, then patches for a ROM the player supplies),
-   the six Keepers games, building and strategy games, and a last row for
-   the games that are not finished. A series whose games stand alone, like
-   Keepers, gets a card for each game, and so do the two Dot & Dash games,
-   which share one page. The hacks go by their own names, Tanks and Robots, and
-   link straight to their patch pages. Twenty-Seven Fields and Mind the Walls are
-   the names of the open worlds those two games inspired.
-   A series that tells one story, like The Deep Six, gets one card.
-3. **Watch and listen.** Switchbox, Switchbox Radio, the All-Day Picture House, Two Voices and Third Voice: things to sit back with.
-4. **The workbench.** The four tools, as cards two by two. Each shows
-   a screenshot, a paragraph or two, a status
-   line that says what works today, and its buttons. The rest, with the
-   steps to start, opens under "More, and how to start". Below them are the
-   converters (2600 Goggles, Picture Cart, Binary to Atari, Song to Atari, Film to Atari), then the patcher pages, which are also linked from each game's own page, and Hack Kit.
-5. **How they fit.** The tools meet at the ROM file.
-6. **Who made these, and how.** A short note from the author.
-7. **The wider 2600 community.** AtariAge, 8bitworkshop, Stella and others.
-   None of them are ours.
+Switchbox, the sixth card, goes straight to its own site. Until 2 January 2027 all of this was one page. Links to places on it, such as `#games` and `#tools`, are sent on to the new pages.
 
 ## The tools
 
@@ -47,71 +31,55 @@ the four, edit the `picks` block in `index.html`.
 
 Each game and tool lives in its own repository. This one holds only the page.
 
-## Files
+## Change it
+
+The pages are built from lists. Change the list, build, check, commit and push:
+
+    python3 tools/build.py
+    python3 tools/build.py check
+
+GitHub Pages serves the top of the repo. To try it first, open `index.html` in a browser.
 
 | File | What |
 | --- | --- |
-| `index.html`, `styles.css` | The page. No build step, no outside fonts, and one short script at the foot of `index.html` for the game finder |
-| `trailers.html`, `trailer/`, `img/trailers/` | The page of trailers, its player and its pictures. Made by `python3 tools/gallery.py` in [Trailerwright](https://github.com/retroverse-studios/trailerwright), so change it there. The films play from the games' own sites |
-| `img/` | Screenshots, copied from each project, and the hero, book and worlds pictures |
-| `art/hero.png` | The hero painting at full size. `img/hero.jpg` is made from it |
-| `favicon.svg` | The tab icon |
-| `CNAME` | The domain for GitHub Pages |
+| `_src/games.json` | The games, one line each |
+| `_src/more.json` | The other cards: watch and listen, patchers, converters, coming soon |
+| `_src/books.json` | The books. `shelf` is `beginner`, `played`, `guide` or `hint`. Covers are in `img/books/`, 520 pixels high |
+| `_src/search.json` | Things the search should find that have no card in a list |
+| `_src/pages/` | The words of each page, with slots such as `{{cards games}}` that the build fills |
+| `_src/nav.html`, `_src/footer.html` | The menu and the footer. After a change to the menu, run `python3 tools/gallery.py` in Trailerwright too |
+| `_src/bar.js` | The slim bar for the games' own pages |
+| `site.js`, `styles.css` | The search, the shuffle and filters, and the look. No outside fonts or scripts |
 
-## Change it
+The build writes the pages in the table at the top, `data.js`, `bar.js` and `sitemap.xml`. Do not edit those by hand.
 
-Edit `index.html` and push to `main`. GitHub Pages serves the repository
-root. To try it first, open `index.html` in a browser.
+### A new game
 
-Add a game card to a group only when the game plays in a browser at its own
-address. Until then it goes in the last row with `class="game soon"`, which
-gives it a dashed border. It links to the project's page if it has one. Each
-row holds three cards, so a group reads best with three or six. A group of exactly
-four takes `class="games games-four"`, which puts them in one row. Tools that are not built yet go under
-Coming soon in Make your own.
-Every game card shows a frame from the game itself, not box art, so the
-cards match. Crop it to 640 by 424, or the same shape.
-A game with no cartridge yet has no frame to show: draw its card from the
-Python version, say so on the card, and replace it with a real frame when
-there is one.
-When a tool's status changes, change its status line here too.
+Add a line to `_src/games.json`, with a picture in `img/`: a frame from the game itself,
+640 by 424, not box art.
 
-## The game finder
-
-Above the cards are a search box and two rows of chips. The first row sorts games by
-what someone is after, in the same words as Switchbox: one chip can stand for several
-genres. Surprise me opens any game that plays now. The script at the foot
-of `index.html` hides the cards that do not match, and a group's heading when
-the group is empty. With scripts off the finder is not shown and every card is.
-
-The search reads a card's name, its line of text and its `data-tags`. Each
-word typed must start a word on the card. The chips read the other attributes:
-
-| Attribute | Holds |
+| Field | Holds |
 | --- | --- |
-| `data-genre` | One or more of `adventure open-world strategy building management arcade puzzle life lab` |
-| `data-players` | `1`, or `1 2` |
-| `data-status` | `now`, `early` or `soon` |
-| `data-extras` | Any of `manual print tabletop` |
-| `data-tags` | Words a person might type that the card's text does not say: theme, kind of game, cartridge format. A size in K goes in only where it is the idea of the game (The Deep Six, Stella's Evolution) or says what a tool takes or makes |
+| `cats` | One or more of Adventures, Arcade, Build and manage, Puzzles, Game of Life, Hands-on labs, Fortune Machines, Keepers, Your own cartridge. The first is its main one |
+| `status` | `now`, `early`, or `soon` for a game with no finished cartridge. Those get a dashed card and always come last |
+| `players` | `1`, `1 2` and so on |
+| `extras` | Any of `manual print tabletop report`. `report` means the cartridge draws a QR code that opens a report |
+| `tags` | Words a person might type that the card does not say: theme, kind of game, cartridge format. A size in K goes in only where it is the idea of the game or says what a tool takes or makes |
+| `genre` | For Switchbox's shelves: one or more of `adventure open-world strategy building management arcade puzzle life lab` |
+| `featured` | `true` lets an early game into the four to start with, which are otherwise `now` games. Never two with the same main category |
 
-Give a new card all five, from the game's README and its own page, and change
-them when the game changes. They are written by hand, so they can fall behind.
+[Switchbox](https://github.com/retroverse-studios/switchbox) fills its shelves from the cards on `games.html`, so run `npm run games` there as well.
+A series that tells one story, like The Deep Six, gets one card. A series whose games stand alone, like Keepers, gets a card for each.
 
-## What a visitor sees first
+With scripts off, every card shows in the order of the list, and the search is hidden.
 
-The order of the page is games, Switchbox, making your own, reports, the book, the
-community. A few things are done by the script, and the page still works without it:
+## The slim bar
 
-- **Four to start with** is dealt afresh on each visit, never two from one group. It draws
-  on cards with `data-status="now"`, and any card marked `data-featured`. Add
-  `data-featured` to an early game that is ready for a first-time visitor. With scripts
-  off, the four written in the page show.
-- **Long groups fold.** A group of five or more shows three cards, the `now` ones first,
-  with a See all button. Searching or choosing a chip looks through every card.
-- **Card text** is cut at six lines, four on a phone, so put what matters first.
+`bar.js` puts a thin bar at the top of a game's own page, with links to this site, to all the games and to another game in the same category. One line on the page loads it:
 
-`sitemap.xml` lists the site's pages for search engines. Add a new page to it.
+    <script src="https://2600.retroverse.studio/bar.js" defer></script>
+
+It knows the game from the page's address, so the line is the same everywhere. It does not print, and a page opened offline goes without it.
 
 ## The hero painting
 
@@ -130,7 +98,7 @@ Cartridge Worlds map, both made smaller.
 
 ## How this is made
 
-The page, and the games and tools it lists, were made with generative AI models under Michael Borck's direction. He brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. The models wrote the code, the text and the pictures. [`AI-USE.md`](AI-USE.md) has the full account.
+The site, and the games and tools it lists, were made with generative AI models under Michael Borck's direction. He brainstormed the ideas with the models, talked the designs through, tried different versions and made the decisions. The models wrote the code, the text and the pictures. [`AI-USE.md`](AI-USE.md) has the full account.
 
 ## Licence
 

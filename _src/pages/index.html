@@ -1,0 +1,100 @@
+<header class="hero" id="top">
+    <div class="container hero-inner">
+      <h1>New cartridges for a console from&nbsp;1977</h1>
+      <p class="sub">
+        Every game here plays in your browser. Most have a ROM for Stella or a real
+        console, and a manual.
+      </p>
+      <form class="find" id="find" role="search" hidden>
+        <input class="finder-q" id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search everything" placeholder="Try western, tarot, two players, photo">
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section class="front" id="found" aria-label="Search results" hidden>
+      <div class="container shelf">
+        <p class="finder-count" id="found-n" aria-live="polite"></p>
+        <div class="games" id="found-grid"></div>
+      </div>
+    </section>
+    <div id="front">
+    <section class="front" aria-label="What is here">
+      <div class="container">
+        <div class="doors">
+          <a class="door" href="games.html">{{pics games}}<span class="door-name">Play a game</span><span class="door-line">{{games}} of them, from a Western to a tarot machine</span></a>
+          <a class="door" href="https://switchbox.retroverse.studio/"><span class="door-pic one"><img src="img/switchbox.jpg" width="640" height="424" alt=""></span><span class="door-name">Switchbox</span><span class="door-line">A living room from about 1977, with the games on its shelves</span></a>
+          <a class="door" href="listen.html">{{pics listen}}<span class="door-name">Watch and listen</span><span class="door-line">Radio, old films, songs and trailers</span></a>
+          <a class="door" href="change.html">{{pics change}}<span class="door-name">Change an old cartridge</span><span class="door-line">A title screen for an old game, or a rival for Combat</span></a>
+          <a class="door" href="make.html">{{pics make}}<span class="door-name">Make your own</span><span class="door-line">Build a game, or put a photo, film or song on a cartridge</span></a>
+          <a class="door" href="books.html">{{pics books}}<span class="door-name">Books and guides</span><span class="door-line">{{books beginner count}} beginner&rsquo;s books, {{books guide count}} strategy guides and a course</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="front front-picks" aria-labelledby="picks-h">
+      <div class="container">
+        <p class="picks-h"><span id="picks-h">Four to start with</span> <button class="picks-more" id="picks-more" type="button" hidden>Another four</button></p>
+        <div class="picks" id="picks">
+{{picks}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight" id="maker">
+      <div class="container">
+        <div class="maker">
+          <p class="kicker">Who made these, and how</p>
+          <p>
+            I have followed the Atari 2600 scene for years, mostly from the edges:
+            reading AtariAge, playing homebrews, and trying batari Basic and a few
+            simple screens in assembly. I am not an expert on this machine.
+          </p>
+          <p>
+            Working with generative AI models let me make things I could not have made
+            on my own. I brainstormed ideas with the models, talked the designs through,
+            tried different versions and made the decisions. The models then wrote the
+            code, the text and the pictures that carried those decisions out. That is
+            true of the cartridges and of this page.
+          </p>
+          <p>
+            I reviewed, edited and approved the work. The book describes how.
+            <a href="https://github.com/retroverse-studios/2600/blob/main/AI-USE.md">How AI was used, in full</a>.
+          </p>
+          <p class="sig">Michael Borck</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="community" aria-labelledby="community-h">
+      <div class="container">
+        <h2 id="community-h">The wider 2600 community</h2>
+        <div class="community">
+          <div>
+            <h3 class="community-h">People</h3>
+            <ul class="community-list">
+              <li><a href="https://forums.atariage.com/forum/16-atari-2600/">AtariAge 2600 forums</a>. Homebrew authors post their games here, ask for help, and find out what works on real hardware.</li>
+              <li><a href="https://atariage.com/2600/programming/">AtariAge 2600 programming</a>. AtariAge's collection of 2600 programming tools and documents.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="community-h">Learning</h3>
+            <ul class="community-list">
+              <li><a href="https://atariage.com/forums/topic/27186-session-1-start-here">2600 Programming for Newbies</a>. Andrew Davie's tutorial in sessions, from the first line of assembly.</li>
+              <li><a href="https://8bitworkshop.com/">8bitworkshop</a>. Write 2600 code in a browser, with an emulator and a debugger beside it.</li>
+              <li><a href="https://www.randomterrain.com/atari-2600-memories-batari-basic-commands.html">batari Basic commands</a>. Random Terrain's reference for the language Cartwright writes.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="community-h">Tools</h3>
+            <ul class="community-list">
+              <li><a href="https://stella-emu.github.io/">Stella</a>. The emulator most people play and debug in.</li>
+              <li><a href="https://github.com/JetSetIlly/Gopher2600">Gopher2600</a>. An emulator with its own debugger.</li>
+              <li><a href="https://github.com/dasm-assembler/dasm">dasm</a>. The assembler most 2600 code is built with.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>

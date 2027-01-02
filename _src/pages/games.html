@@ -1,0 +1,66 @@
+<main>
+    <section class="page-top">
+      <div class="container">
+        <h1>Games</h1>
+        <form class="finder" id="gfind" role="search" hidden>
+          <div class="finder-top">
+            <label class="finder-label" for="gq">Find a game</label>
+            <input class="finder-q" id="gq" type="search" autocomplete="off" spellcheck="false" placeholder="Try western, two players, 4K, dungeon">
+            <button class="chip chip-go" id="surprise" type="button">Surprise me</button>
+          </div>
+          <div class="row" role="group" aria-label="Order">
+            <span class="row-label">Order</span>
+            <button type="button" class="chip" data-order="shuffled">Shuffled</button>
+            <button type="button" class="chip" data-order="az">A to Z</button>
+            <button type="button" class="chip" data-order="cat">By category</button>
+          </div>
+          <div class="row" id="cats" role="group" aria-label="Category"><span class="row-label">Show</span></div>
+          <div class="row" role="group" aria-label="Only games with">
+            <span class="row-label">Only</span>
+            <button type="button" class="chip" data-f="two">Two players</button>
+            <button type="button" class="chip" data-f="manual">Has a manual</button>
+            <button type="button" class="chip" data-f="print">Things to print</button>
+            <button type="button" class="chip" data-f="tabletop">Board-game version</button>
+            <button type="button" class="chip" data-f="report">Report on your phone</button>
+            <button type="button" class="chip" data-f="done">Finished</button>
+          </div>
+          <p class="finder-count" id="n" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-body" aria-label="The games">
+      <div class="container shelf" id="shelf">
+        <div class="games">
+{{cards games}}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reports" aria-labelledby="reports-h">
+      <div class="container">
+        <p class="kicker">At the end of a game</p>
+        <h2 id="reports-h">Finish the game, keep the story</h2>
+        <article class="feature feature-wide">
+          <a class="feature-img" href="https://reports.retroverse.studio/">
+            <img src="img/reports.jpg" width="1800" height="450" alt="Five reports side by side: a voyage across the stars, an old map of an island, a winner's certificate, a postcard from Roadside and a hero's gravestone" loading="lazy">
+          </a>
+          <div class="feature-body">
+            <p>
+              In {{reports}} of the games, ask for the report when it is over and the television
+              draws a QR code. Point your phone at it, and the game you just played opens as
+              a report: your town growing year by year, the chart of your voyage, a gravestone
+              for your hero, or a certificate for whoever won the party.
+            </p>
+            <p>
+              Give it a name, print it, or send a friend the link. Everything is inside the
+              code itself, so there is no account to make and nothing goes to a server.
+            </p>
+            <p class="links">
+              <a class="btn" href="https://reports.retroverse.studio/">See the reports</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>

@@ -1,0 +1,26 @@
+// Made by tools/build.py from _src/bar.js and _src/games.json.
+// The slim bar at the top of a game's own page. One line on the page loads it:
+//   <script src="https://2600.retroverse.studio/bar.js" defer></script>
+// It knows the game from the page's address. Without scripts, or offline, there is no bar.
+(function () {
+  if (window.top !== window || document.getElementById('rv2600-bar')) return;
+  var HUB = 'https://2600.retroverse.studio/', GAMES = [["https://last-spur.retroverse.studio/",["Adventures"]],["https://dot-and-dash.retroverse.studio/?game=open#play",["Adventures"]],["https://deep-six.retroverse.studio/",["Adventures","Arcade"]],["https://wake-diver.retroverse.studio/",["Adventures"]],["https://long-haul.retroverse.studio/",["Adventures"]],["https://last-lamp-down.retroverse.studio/",["Adventures"]],["https://phosphor-deep.retroverse.studio/",["Adventures"]],["https://please-go-on.retroverse.studio/",["Adventures"]],["https://many-worlds.retroverse.studio/",["Adventures"]],["https://stellasevolution.retroverse.studio/",["Puzzles"]],["https://still-life.retroverse.studio/",["Puzzles","Game of Life"]],["https://b3s23.retroverse.studio/",["Game of Life"]],["https://agar.retroverse.studio/",["Game of Life"]],["https://hands-on-ai.retroverse.studio/",["Hands-on labs"]],["https://hands-on-security.retroverse.studio/",["Hands-on labs"]],["https://hands-on-algorithms.retroverse.studio/",["Hands-on labs"]],["https://hands-on-ca.retroverse.studio/",["Game of Life","Hands-on labs"]],["https://dot-and-dash.retroverse.studio/#play",["Arcade"]],["https://points-and-crossings.retroverse.studio/#play",["Arcade"]],["https://pick-and-mix.retroverse.studio/",["Arcade"]],["https://heystella.retroverse.studio/play/",["Arcade"]],["https://numeron-2600.retroverse.studio/",["Fortune Machines"]],["https://astron-2600.retroverse.studio/",["Fortune Machines"]],["https://arcanon-2600.retroverse.studio/",["Fortune Machines"]],["https://hexon-2600.retroverse.studio/",["Fortune Machines"]],["https://esperon-2600.retroverse.studio/",["Fortune Machines"]],["https://sablon-2600.retroverse.studio/",["Fortune Machines"]],["https://bioron-2600.retroverse.studio/",["Fortune Machines"]],["https://runon-2600.retroverse.studio/",["Fortune Machines"]],["https://bestion-2600.retroverse.studio/",["Fortune Machines"]],["https://title-cart.retroverse.studio/",["Your own cartridge"]],["https://twenty-seven-fields.retroverse.studio/combat-patcher.html",["Arcade","Your own cartridge"]],["https://mind-the-walls.retroverse.studio/patcher.html",["Arcade","Your own cartridge"]],["https://keepers.retroverse.studio/arcade/",["Build and manage","Keepers"]],["https://keepers.retroverse.studio/junction/",["Build and manage","Keepers"]],["https://keepers.retroverse.studio/paddock/",["Build and manage","Keepers"]],["https://keepers.retroverse.studio/roadside/",["Build and manage","Keepers"]],["https://keepers.retroverse.studio/island/",["Build and manage","Keepers"]],["https://keepers.retroverse.studio/airfield/",["Build and manage","Keepers"]],["https://lot-and-block.retroverse.studio/",["Build and manage"]],["https://stake-and-claim.retroverse.studio/",["Build and manage"]],["https://county-seat.retroverse.studio/",["Build and manage"]],["https://collateral.retroverse.studio/",["Build and manage"]]];
+  var at = location.hostname + location.pathname;
+  function place(g) { return new URL(g[0]); }
+  var host = GAMES.filter(function (g) { return place(g).hostname === location.hostname; });
+  // A site with several games has a page for each. The front page of such a site stands for all of them.
+  var here = host.filter(function (g) { var u = place(g); return u.pathname !== '/' && at.indexOf(u.hostname + u.pathname) === 0; });
+  if (!here.length) here = host;
+  var cats = here.reduce(function (all, g) { return all.concat(g[1]); }, []);
+  var like = GAMES.filter(function (g) { return here.indexOf(g) < 0 && (!cats.length || g[1].some(function (c) { return cats.indexOf(c) >= 0; })); });
+  var bar = document.createElement('div'), root = bar.attachShadow({ mode: 'open' });
+  bar.id = 'rv2600-bar';
+  root.innerHTML = '<style>:host{display:block;position:relative;z-index:1}@media print{:host{display:none}}' +
+    'nav{box-sizing:border-box;display:flex;align-items:center;gap:18px;height:34px;padding:0 16px;background:#0b0b0e;border-bottom:1px solid #2b2b36;font:13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:nowrap;overflow:hidden}' +
+    'a{display:flex;align-items:center;height:100%;color:#b4b3bd;text-decoration:none}a:hover{color:#fff}a:focus-visible{outline:2px solid #fcfc54;outline-offset:-3px}' +
+    '.w{font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#fcfc54}.n{margin-left:auto}@media(max-width:380px){nav{gap:12px;padding:0 10px}}</style>' +
+    '<nav aria-label="RetroVerse 2600"><a class="w" href="' + HUB + '">RetroVerse 2600</a><a href="' + HUB + 'games.html">All games</a><a class="n" href="' + HUB + 'games.html">Another like this&nbsp;&rarr;</a></nav>';
+  var next = root.querySelector('.n');
+  if (like.length) next.href = like[Math.floor(Math.random() * like.length)][0]; else next.remove();
+  document.body.insertBefore(bar, document.body.firstChild);
+})();

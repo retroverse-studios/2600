@@ -1,0 +1,25 @@
+// The slim bar at the top of a game's own page. One line on the page loads it:
+//   <script src="https://2600.retroverse.studio/bar.js" defer></script>
+// It knows the game from the page's address. Without scripts, or offline, there is no bar.
+(function () {
+  if (window.top !== window || document.getElementById('rv2600-bar')) return;
+  var HUB = 'https://2600.retroverse.studio/', GAMES = /*GAMES*/[];
+  var at = location.hostname + location.pathname;
+  function place(g) { return new URL(g[0]); }
+  var host = GAMES.filter(function (g) { return place(g).hostname === location.hostname; });
+  // A site with several games has a page for each. The front page of such a site stands for all of them.
+  var here = host.filter(function (g) { var u = place(g); return u.pathname !== '/' && at.indexOf(u.hostname + u.pathname) === 0; });
+  if (!here.length) here = host;
+  var cats = here.reduce(function (all, g) { return all.concat(g[1]); }, []);
+  var like = GAMES.filter(function (g) { return here.indexOf(g) < 0 && (!cats.length || g[1].some(function (c) { return cats.indexOf(c) >= 0; })); });
+  var bar = document.createElement('div'), root = bar.attachShadow({ mode: 'open' });
+  bar.id = 'rv2600-bar';
+  root.innerHTML = '<style>:host{display:block;position:relative;z-index:1}@media print{:host{display:none}}' +
+    'nav{box-sizing:border-box;display:flex;align-items:center;gap:18px;height:34px;padding:0 16px;background:#0b0b0e;border-bottom:1px solid #2b2b36;font:13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left;white-space:nowrap;overflow:hidden}' +
+    'a{display:flex;align-items:center;height:100%;color:#b4b3bd;text-decoration:none}a:hover{color:#fff}a:focus-visible{outline:2px solid #fcfc54;outline-offset:-3px}' +
+    '.w{font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#fcfc54}.n{margin-left:auto}@media(max-width:380px){nav{gap:12px;padding:0 10px}}</style>' +
+    '<nav aria-label="RetroVerse 2600"><a class="w" href="' + HUB + '">RetroVerse 2600</a><a href="' + HUB + 'games.html">All games</a><a class="n" href="' + HUB + 'games.html">Another like this&nbsp;&rarr;</a></nav>';
+  var next = root.querySelector('.n');
+  if (like.length) next.href = like[Math.floor(Math.random() * like.length)][0]; else next.remove();
+  document.body.insertBefore(bar, document.body.firstChild);
+})();

@@ -1,34 +1,34 @@
 <!DOCTYPE html>
+<!-- Made by tools/build.py from _src/. Change it there. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RetroVerse 2600: games and tools for the Atari 2600</title>
-  <meta name="description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and a book about how they were made.">
+  <meta name="description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and books about playing and making them.">
   <meta property="og:title" content="RetroVerse 2600: games and tools for the Atari 2600">
-  <meta property="og:description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and a book about how they were made.">
+  <meta property="og:description" content="New games for the Atari 2600 that play in your browser, free tools for making your own, and books about playing and making them.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://2600.retroverse.studio/">
   <meta property="og:image" content="https://2600.retroverse.studio/img/hero.jpg">
   <link rel="canonical" href="https://2600.retroverse.studio/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script>(function () { var to = {"games": "games.html", "fortune-machines": "games.html#cat=Fortune+Machines", "surprise": "games.html", "listen": "listen.html", "switchbox": "listen.html", "tools": "make.html", "converters": "make.html#converters", "fit": "make.html", "reports": "games.html#reports", "read": "books.html"}[location.hash.slice(1)]; if (to) location.replace(to); })();</script>
 </head>
 <body>
   <div class="stripe" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Main">
     <div class="container nav-inner">
-      <a class="wordmark" href="#top">RetroVerse 2600</a>
+      <a class="wordmark" href="./">RetroVerse 2600</a>
       <div class="nav-links">
-        <a href="#games">Games</a>
-        <a href="#listen">Switchbox</a>
-        <a href="trailers.html">Trailers</a>
-        <a href="#tools">Make your own</a>
-        <a href="#reports">Reports</a>
-        <a href="#read">Book</a>
-        <a href="#community">Community</a>
-        <a href="https://www.youtube.com/@RetroVerse2600">YouTube</a>
+        <a href="games.html">Games</a>
+        <a href="https://switchbox.retroverse.studio/">Switchbox</a>
+        <a href="listen.html">Watch and listen</a>
+        <a href="change.html">Old cartridges</a>
+        <a href="make.html">Make your own</a>
+        <a href="books.html">Books</a>
         <a class="nav-home" href="https://retroverse.studio/">RetroVerse Studios &rarr;</a>
       </div>
     </div>
@@ -36,739 +36,46 @@
 
   <header class="hero" id="top">
     <div class="container hero-inner">
-      <p class="eyebrow"><a href="https://retroverse.studio/">RetroVerse Studios</a> &middot; Atari 2600</p>
       <h1>New cartridges for a console from&nbsp;1977</h1>
       <p class="sub">
         Every game here plays in your browser. Most have a ROM for Stella or a real
         console, and a manual.
       </p>
-      <p class="hero-links">
-        <a class="btn" href="#games">Play the games</a>
-        <a class="btn btn-ghost" href="https://switchbox.retroverse.studio/">Explore in Switchbox</a>
-        <a class="btn btn-ghost" href="trailers.html">Watch the trailers</a>
-        <a class="btn btn-ghost" href="#tools">Make your own</a>
-      </p>
-      <p class="picks-h"><span id="picks-h">Four to start with</span> <button class="picks-more" id="picks-more" type="button" hidden>Another four</button></p>
-      <div class="picks" id="picks" role="group" aria-labelledby="picks-h">
-        <a class="pick" href="https://last-spur.retroverse.studio/">
-          <img src="img/last-spur.png" width="640" height="424" alt="">
-          <span class="pick-name">Last Spur</span>
-          <span class="pick-line">An open-world Western. Seven towns, quick-draw showdowns, and a telegraph wire that carries word of you to the next town</span>
-        </a>
-        <a class="pick" href="https://wake-diver.retroverse.studio/">
-          <img src="img/wake-diver.png" width="640" height="424" alt="">
-          <span class="pick-name">Wake Diver</span>
-          <span class="pick-line">First-person salvage. Six wrecks on one chart, each with one new thing to learn, in the order Ruth Calder marked them</span>
-        </a>
-        <a class="pick" href="https://county-seat.retroverse.studio/">
-          <img src="img/county-seat.png" width="640" height="424" alt="">
-          <span class="pick-name">County Seat</span>
-          <span class="pick-line">A real-time strategy game set in the 1880s. Two rival towns, and a Turning Point Replay when the game ends</span>
-        </a>
-        <a class="pick" href="https://lot-and-block.retroverse.studio/">
-          <img src="img/lot-and-block.png" width="640" height="424" alt="">
-          <span class="pick-name">Lot &amp; Block</span>
-          <span class="pick-line">A city builder, complete with traffic. The town spreads over a survey map of 64 connected screens, and a report card grades it on the focus you chose: money, learning, leisure or all round</span>
-        </a>
-      </div>
+      <form class="find" id="find" role="search" hidden>
+        <input class="finder-q" id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search everything" placeholder="Try western, tarot, two players, photo">
+      </form>
     </div>
   </header>
 
   <main>
-    <section class="section" id="games" aria-labelledby="games-h">
+    <section class="front" id="found" aria-label="Search results" hidden>
+      <div class="container shelf">
+        <p class="finder-count" id="found-n" aria-live="polite"></p>
+        <div class="games" id="found-grid"></div>
+      </div>
+    </section>
+    <div id="front">
+    <section class="front" aria-label="What is here">
       <div class="container">
-        <p class="kicker">Games to play</p>
-        <h2 id="games-h">Pick a cartridge</h2>
-        <p class="lead">
-          Each picture is a frame from the game as the console draws it. Click one to
-          open the game's own page and play.
-        </p>
-
-        <form class="finder" id="finder" role="search" hidden>
-          <div class="finder-top">
-            <label class="finder-label" for="finder-q">Find a game</label>
-            <input class="finder-q" id="finder-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try western, two players, 4K, dungeon">
-            <button class="chip finder-clear" type="reset" hidden>Show all</button>
-          </div>
-          <div class="chips" role="group" aria-label="What are you after?">
-            <button class="chip chip-go" type="button" id="surprise">Surprise me</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="arcade">Something quick</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="adventure open-world">Somewhere to go</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="building management strategy">Something to build</button>
-            <button class="chip" type="button" aria-pressed="false" data-genre="puzzle lab life">Something to work out</button>
-            <button class="chip" type="button" aria-pressed="false" data-players="2">Two players</button>
-          </div>
-          <div class="chips" role="group" aria-label="More filters">
-            <button class="chip" type="button" aria-pressed="false" data-extras="manual">Has a manual</button>
-            <button class="chip" type="button" aria-pressed="false" data-extras="print">Things to print</button>
-            <button class="chip" type="button" aria-pressed="false" data-extras="tabletop">Board-game version</button>
-            <button class="chip" type="button" aria-pressed="false" data-status="early">Early release</button>
-          </div>
-          <p class="finder-count" id="finder-count" aria-live="polite"></p>
-        </form>
-
-        <h3 class="group-h">Adventures</h3>
-        <p class="group-line">Places to go and things to find, from a closing Western frontier to a detective's office.</p>
-        <div class="games">
-          <a class="game" href="https://last-spur.retroverse.studio/" data-genre="adventure open-world" data-players="1" data-status="now" data-extras="manual" data-tags="western cowboy horse riding frontier open world story mystery telegraph railway showdown quick draw map comics 3E SaveKey one player 1 player single player solo  manual instructions">
-            <img src="img/last-spur.png" width="640" height="384" alt="" loading="lazy">
-            <span class="game-name">Last Spur</span>
-            <span class="game-line">An open-world Western for the 2600. Ride by mesa and camp smoke across 7 towns and the Salt Reach, where law travels only as fast as a rider or a telegraph wire. Plays now in the browser.</span>
-          </a>
-          <a class="game" href="https://dot-and-dash.retroverse.studio/?game=open#play" data-genre="adventure open-world" data-players="1" data-status="early" data-extras="manual print" data-tags="courier delivery parcels van scooter lorry driving car top down overhead town city districts open world depot bank rival firm police quests secret tunnel rain map SaveKey one player 1 player single player solo early release early build manual handbook instructions to print printable">
-            <img src="img/dot-and-dash-open-world.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Dot &amp; Dash: The Open World</span>
-            <span class="game-line">The courier firm in a town big enough to get lost in: sixty rooms in four districts, named addresses, a depot, a rival firm, the police and something hidden under the town. Playable and still changing.</span>
-          </a>
-          <a class="game" href="https://deep-six.retroverse.studio/" data-genre="adventure arcade" data-players="1" data-status="now" data-extras="manual" data-tags="series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo  manual instructions">
-            <img src="img/piton.png" width="800" height="642" alt="" loading="lazy">
-            <span class="game-name">The Deep Six</span>
-            <span class="game-line">Six plain 4K cartridges, one trip through the world. Play them in order for the whole story, or start anywhere.</span>
-          </a>
-          <a class="game" href="https://wake-diver.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual print" data-tags="Ruth Calder chart six wrecks first person 3D maze dungeon crawler diving diver shipwreck ships underwater sea salvage air lamp chart map labels 3E dive log strategy guide study book one player 1 player single player solo  manual instructions to print printable report QR code">
-            <img src="img/wake-diver.png" width="448" height="350" alt="" loading="lazy">
-            <span class="game-name">Wake Diver</span>
-            <span class="game-line">A first-person salvage game. Dive a flooded wreck, find what you came for, and get out before the air runs low. Six wrecks on one chart, each a dive of its own with one new thing to learn, taken in the order the diver Ruth Calder marked them. Come up early and your map is kept for the next dive, and every dive you come back from opens on your phone as a page of your log. With a manual and a book of eight dives to learn from.</span>
-          </a>
-          <a class="game" href="https://long-haul.retroverse.studio/" data-genre="adventure open-world" data-players="1" data-status="now" data-extras="manual" data-tags="space trader trading ships universe galaxy open world science fiction sci-fi news story mystery robot raiders jobs warp seed QR code phone report 3E SaveKey strategy guide hint book one player 1 player single player solo playable now manual instructions">
-            <img src="img/long-haul.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Long Haul</span>
-            <span class="game-line">An open-world space trader, in a galaxy where news travels at the speed of ships. Plot a course, trade on old rumours, light dark beacons, and follow a lost cartographer to the one sector no chart can fill. Your voyage opens on your phone as a chart and the ship's books. With a manual, an almanac, a strategy guide and a hint book.</span>
-          </a>
-          <a class="game" href="https://last-lamp-down.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual print" data-tags="Wren Tallow lamplighter Overhang town shaft caves cave furnaces fire cinders lamp light money platformer platform jump climb rope pick flares creatures smithy bank lift save code folklore songs comics box label 3E report QR code phone one player 1 player single player solo manual instructions to print printable">
-            <img src="img/last-lamp-down.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Last Lamp Down</span>
-            <span class="game-line">The five furnaces under the town of Overhang have gone out, and Wren Tallow, the last lamplighter, goes down the shaft to light them again. Her lamp burns cinders, and cinders are also her money, so every step into the dark is paid for. Come home to bank them and buy a better pick, coat or lamp, then go deeper. With a manual, a book of the town's folklore, and a box and label to print.</span>
-          </a>
-          <a class="game" href="https://phosphor-deep.retroverse.studio/" data-genre="adventure" data-players="1" data-status="early" data-extras="manual" data-tags="roguelike rogue RPG dungeon crawler monsters text characters ASCII turn-based green screen map 3E one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/phosphor-deep.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Phosphor Deep</span>
-            <span class="game-line">A roguelike drawn in letters, green at the top and red at the bottom. Take a shard from each of six dungeons, then go down into the Deep. A prototype.</span>
-          </a>
-          <a class="game" href="https://please-go-on.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="print" data-tags="detective mystery crime case talking conversation chatbot text ELIZA witnesses questions lighthouse story box label poster one player 1 player single player solo  to print printable report QR code">
-            <img src="img/please-go-on.png" width="560" height="520" alt="" loading="lazy">
-            <span class="game-name">Please Go On</span>
-            <span class="game-line">A detective game you play by talking. Every witness answers the way ELIZA did in 1966. Four books on the shelf, each a case in its own year.</span>
-          </a>
-          <a class="game" href="https://many-worlds.retroverse.studio/" data-genre="adventure" data-players="1" data-status="now" data-extras="manual" data-tags="choices decisions cards swipe left right story stories narrative kingdom cat pizza SwipeVerse one player 1 player single player solo  manual instructions report QR code">
-            <img src="img/many-worlds.png" width="800" height="618" alt="" loading="lazy">
-            <span class="game-name">Many Worlds</span>
-            <span class="game-line">Six small worlds. Answer left or right, and every answer costs you something.</span>
-          </a>
-          <a class="game" href="https://stellasevolution.retroverse.studio/" data-genre="puzzle" data-players="1 2" data-status="early" data-extras="manual" data-tags="platformer platform jumping series four games Stella Was Alone Stella Was Together co-op 4K 8K 32K ARM release candidate one or two players 1 player 2 players two-player multiplayer early release early build manual instructions">
-            <img src="img/stella-was-alone.png" width="960" height="636" alt="" loading="lazy">
-            <span class="game-name">Stella's Evolution</span>
-            <span class="game-line">A puzzle-platformer series. Each game is built for a bigger cartridge of the 2600's life, from plain 4K up to ARM. The first two are release candidates.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Grown from the Game of Life</h3>
-        <p class="group-line">Three games built on John Conway's rules, where cells live or die by their neighbours.</p>
-        <div class="games">
-          <a class="game" href="https://still-life.retroverse.studio/" data-genre="puzzle life" data-players="1 2" data-status="now" data-extras="manual" data-tags="falling blocks pieces Conway cellular automata cells side by side versus one or two players 1 player 2 players two-player multiplayer  manual instructions">
-            <img src="img/still-life.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Still Life</span>
-            <span class="game-line">Falling blocks that come alive and obey Conway's Game of Life.</span>
-          </a>
-          <a class="game" href="https://b3s23.retroverse.studio/" data-genre="life" data-players="1 2" data-status="now" data-extras="manual" data-tags="Conway cellular automata cells simulation patterns glider duel versus red blue one or two players 1 player 2 players two-player multiplayer  manual instructions">
-            <img src="img/b3s23.png" width="640" height="428" alt="" loading="lazy">
-            <span class="game-name">B3/S23</span>
-            <span class="game-line">Conway's Game of Life, with Red v Blue for two players or one against the console.</span>
-          </a>
-          <a class="game" href="https://agar.retroverse.studio/" data-genre="life" data-players="1" data-status="early" data-extras="" data-tags="Conway cellular automata cells simulation cultures moss mites science lab bench sandbox pet one player 1 player single player solo early release early build">
-            <img src="img/agar.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Agar</span>
-            <span class="game-line">Living patterns in jars, grown by rules like the Game of Life. Feed them, trim them, give them light, and see what lives.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Hands-on labs</h3>
-        <p class="group-line">Cartridges of small rooms. Each room is one idea with knobs to turn. <a href="https://hands-on-labs.retroverse.studio/">About the labs</a>.</p>
-        <div class="games games-four">
-          <a class="game" href="https://hands-on-ai.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching artificial intelligence machine learning rooms islands experiments 3E one player 1 player single player solo  manual instructions">
-            <img src="img/hands-on-ai.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Hands-on AI Lab</span>
-            <span class="game-line">Early AI ideas cut down to run on the console, with knobs to turn. Thirty-six rooms on six islands.</span>
-          </a>
-          <a class="game" href="https://hands-on-security.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching cyber security password cracking firewall rules cipher code breaking alerts attacker 3E one player 1 player single player solo  manual instructions">
-            <img src="img/hands-on-security.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Hands-on Security Lab</span>
-            <span class="game-line">Security ideas to play with. Watch the console crack your password, or order a firewall's rules.</span>
-          </a>
-          <a class="game" href="https://hands-on-algorithms.retroverse.studio/" data-genre="lab" data-players="1" data-status="now" data-extras="manual" data-tags="learning education teaching computer science sorting searching towers shuffling primes packing queues 3E one player 1 player single player solo  manual instructions">
-            <img src="img/hands-on-algorithms.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Hands-on Algorithms Lab</span>
-            <span class="game-line">Everyday problems and the algorithms that solve them, from sorting a shelf to queueing at the shop. Fifteen rooms in four regions.</span>
-          </a>
-          <a class="game" href="https://hands-on-ca.retroverse.studio/" data-genre="lab life" data-players="1" data-status="now" data-extras="manual print" data-tags="learning education teaching cellular automaton Conway Rule 30 Langton's ant sandpile Brian's Brain Wireworld forest fire music maze box label one player 1 player single player solo  manual instructions to print printable">
-            <img src="img/hands-on-ca.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Hands-on CA Lab</span>
-            <span class="game-line">Cellular automata: small rules that every cell follows at once. Weave Rule 30, follow Langton's ant, set a forest alight. Nine rooms on a map.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Arcade</h3>
-        <p class="group-line">A courier with a clock to beat, a run along three railway tracks, a party game, and a duel of spells you say out loud.</p>
-        <div class="games games-four">
-          <a class="game" href="https://dot-and-dash.retroverse.studio/#play" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="courier delivery parcels van driving car top down overhead town traffic timer clock night day box labels one player 1 player single player solo early release early build manual instructions to print printable">
-            <img src="img/dot-and-dash.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Dot &amp; Dash</span>
-            <span class="game-line">A courier game seen from above. Drive the van round a town of four rooms, collect a parcel and deliver it before the clock runs out, then do it again with less time. A plain cartridge with no extra chips. A test build.</span>
-          </a>
-          <a class="game" href="https://points-and-crossings.retroverse.studio/#play" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="endless runner running run jump jumping railway railroad train trains tracks three lanes coins stars ramps lightning bolt into the screen 3D perspective bends curves fast speed reflexes dodge city safari elephant zebra water ski skiing shark octopus speedboat mountain snow skier snowman northern lights QR code report space alien flying saucer astronaut day night contrast colour blind color blind EFSC Superchip strategy guide hints tips box labels posters printable one player 1 player single player solo manual instructions to print early release early build">
-            <img src="img/points-and-crossings.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Points &amp; Crossings</span>
-            <span class="game-line">Three railway tracks bend into the screen, and you cannot stop running. Coins on one, a train on another: which one? Jump the low things, look for shadows before you trust a ramp, and get off any rail that turns red. A city, a safari, open water, a mountain and space, by day and by night. After a run, a code opens your report on a phone. An early build, with a manual, a guide, a box and posters to print.</span>
-          </a>
-          <a class="game" href="https://pick-and-mix.retroverse.studio/" data-genre="arcade" data-players="1 2 3 4" data-status="now" data-extras="manual print" data-tags="party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot EFSC box labels one to four players 1 player 2 players 3 players 4 players two-player four-player Quadtari paddles multiplayer QR code certificate report guide hints early release early build manual instructions to print printable">
-            <img src="img/pick-and-mix.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Pick &amp; Mix</span>
-            <span class="game-line">A party game: a bag of small games, and a podium after every one. Twelve games, for one to four players: hold your button for the time shown, count what falls, pass the potato, wait for the bell, stack the blocks, copy the tune, and don’t tip the jar. Take a ready-made bag of games or fill your own, as a party or on a board with a die. One joystick is enough if you pass it round. At the end, a QR code opens the winner’s certificate on your phone. With a manual, a guide, and a box and labels to print.</span>
-          </a>
-          <a class="game" href="https://heystella.retroverse.studio/play/" data-genre="arcade" data-players="1" data-status="now" data-extras="" data-tags="voice speech speak talking microphone wizard magic spells duel Hey Stella one player 1 player single player solo">
-            <img src="img/spell-caster.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Spell Caster</span>
-            <span class="game-line">A wizard duel you play out loud. Say the counter spell before the timer runs out.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h" id="fortune-machines">The Fortune Machines</h3>
-        <p class="group-line">Nine toys from the back of the arcade: your numbers, your sky, two packs of cards, three coins, a tray of sand, three waves, a bag of runes and a wheel of animals. Each can send what it says to a phone. They are for fun. <a href="https://fortune.retroverse.studio/">Visit the arcade</a>, where all nine stand together.</p>
-        <div class="games">
-          <a class="game" href="https://numeron-2600.retroverse.studio/" data-genre="arcade" data-players="1 2" data-status="now" data-extras="manual print" data-tags="fortune machines series numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable">
-            <img src="img/numeron.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">NUMERON</span>
-            <span class="game-line">A numerology toy. Drop a coin, and a tin fortune teller adds up your birth date, your name, or you and a friend. The sums are real. The rest is a very old game.</span>
-          </a>
-          <a class="game" href="https://astron-2600.retroverse.studio/" data-genre="arcade" data-players="1 2" data-status="early" data-extras="manual print" data-tags="fortune machines series astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable early release early build">
-            <img src="img/astron.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">ASTRON</span>
-            <span class="game-line">An astrology toy. Enter a birth date and see where the Sun, the Moon and eight planets were that day. Read a page about each, then add a friend. The positions are real, and the meanings are the tradition's. An early build.</span>
-          </a>
-          <a class="game" href="https://arcanon-2600.retroverse.studio/" data-genre="arcade" data-players="1" data-status="early" data-extras="print" data-tags="fortune machines series tarot cards deck pack major minor arcana wands cups swords pentacles QR code phone report box labels poster printable print and cut out reading spread fortune teller telling question yes or no shuffle fool death tower sun moon party toy 3E one player 1 player single player solo early release early build">
-            <img src="img/arcanon.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">ARCANON</span>
-            <span class="game-line">A tarot toy. Think of a question, hold the button while the cards shuffle, then turn over one, three or five and read what each says there. Play with all 78 cards or just the famous 22, and print the pack to cut out. The shuffle is fair. An early build.</span>
-          </a>
-          <a class="game" href="https://hexon-2600.retroverse.studio/" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="fortune machines series I Ching iching yijing book of changes hexagram hexagrams 64 figures coins coin toss throw divination fortune teller telling question landscape landscapes yin yang party toy 3E QR code phone report box labels booklet one player 1 player single player solo manual instructions to print printable early release early build">
-            <img src="img/hexon.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">HEXON</span>
-            <span class="game-line">An I Ching toy. Think of a question and throw three coins, six times. Six lines make one of 64 figures, each with a landscape of its own, and some of the lines change and turn it into another. The words are warm, funny or serious. The coins are fair. An early build.</span>
-          </a>
-          <a class="game" href="https://esperon-2600.retroverse.studio/" data-genre="arcade" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="fortune machines series Lenormand cards petit lenormand deck pack fox ship letter key oracle Game of Hope Spiel der Hoffnung board game dice race pot fortune teller telling question party toy 3E QR code phone report box labels booklet poster printable print and cut out one or two players 1 player 2 players manual instructions to print early release early build">
-            <img src="img/esperon.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">ESPERON</span>
-            <span class="game-line">Thirty-six cards with one plain picture each, and two ways to use them. Shuffle them, find your own and read the eight around it, in pairs. Or play the dice game they were made for, about 1799, against the cartridge or a friend. The shuffle and the dice are fair. An early build.</span>
-          </a>
-          <a class="game" href="https://sablon-2600.retroverse.studio/" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="fortune machines series geomancy geomantic figures sand marks dots odd even judge witness shield chart ilm al-raml Arabic divination fortune teller telling question yes or no jerboa desert party toy 3E QR code phone report box labels poster printable one player 1 player single player solo manual instructions to print early release early build">
-            <img src="img/sablon.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">SABLON</span>
-            <span class="game-line">A geomancy toy. Ask a yes or no question and tap marks in the sand without counting them. Odd or even makes one dot or two, the dots make figures, and the figures add up to one, the Judge, who answers. Stop the sums and check them. An early build.</span>
-          </a>
-          <a class="game" href="https://bioron-2600.retroverse.studio/" data-genre="arcade" data-players="1 2" data-status="early" data-extras="manual print" data-tags="fortune machines series biorhythm biorhythms bio rhythm waves cycles 23 28 33 days body feelings mind physical emotional intellectual chart critical days birthday birth date match friend compatibility 1970s seventies fad fortune teller telling party toy 3E QR code phone report box labels poster printable beginner's book diary one or two players 1 player 2 players manual instructions to print early release early build">
-            <img src="img/bioron.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">BIORON</span>
-            <span class="game-line">A biorhythm toy, from the 1970s craze. Enter your birthday and three waves come down the screen like a paper printout: body, feelings and mind. Move through the days, read any of them, and put a friend on the same chart. The sums are right. The idea failed its tests. An early build.</span>
-          </a>
-          <a class="game" href="https://runon-2600.retroverse.studio/" data-genre="arcade" data-players="1" data-status="early" data-extras="manual print" data-tags="fortune machines series rune runes futhark futhorc elder younger Anglo-Saxon Old English Norse Viking Vikings stones wood bone bag draw three rune poem letters alphabet Tacitus squirrel Ratatoskr world tree fortune teller telling question party toy 3E QR code phone report box labels poster printable beginner's book one player 1 player single player solo manual instructions to print early release early build">
-            <img src="img/runon.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">RUNON</span>
-            <span class="game-line">A rune toy. Think of a question, hold the button to shake the bag, and let go to draw a stone. Three stones say how it is, what the snag is, and something to try. There are three bags, with 69 runes, and a squirrel. The draw is fair. An early build.</span>
-          </a>
-          <a class="game" href="https://bestion-2600.retroverse.studio/" data-genre="arcade" data-players="1 2" data-status="early" data-extras="manual print" data-tags="fortune machines series Chinese horoscope zodiac astrology New Year lunar twelve animals rat ox tiger rabbit dragon snake horse goat sheep monkey rooster dog pig five elements wood fire earth metal water yin yang wheel birthday birth date match friend compatibility fortune teller telling party toy 3E QR code phone report box labels poster printable beginner's book one or two players 1 player 2 players manual instructions to print early release early build">
-            <img src="img/bestion.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">BESTION</span>
-            <span class="game-line">A Chinese horoscope. Enter your birthday and the years go round, slower and slower, until they stop at your animal. It says what you are good at and what gets you into trouble, and reads two people together. It knows every Chinese New Year from 1900 to 2099, so it can tell you when a list is wrong. An early build.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Bring your own cartridge</h3>
-        <p class="group-line">Old favourites with something new added. You supply the ROM, and the page does the rest. Your file stays on your computer.</p>
-        <div class="games">
-          <a class="game" href="https://title-cart.retroverse.studio/" data-genre="" data-players="" data-status="early" data-extras="" data-tags="title screen menu options switches select difficulty variations any game old games sprites animation patch patcher hack ROM bring your own cartridge tool 2K 4K 8K early release early build">
-            <img src="img/title-cart.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Title Cart</span>
-            <span class="game-line">A title screen for the old games that never had one. Give it almost any 2K or 4K ROM and it adds a title in your words, the game's own characters walking across it, and a menu for the console's switches. Play it there or save it as an 8K cartridge.</span>
-          </a>
-          <a class="game" href="https://twenty-seven-fields.retroverse.studio/combat-patcher.html" data-genre="arcade" data-players="1 2" data-status="early" data-extras="" data-tags="Combat tank tanks duel war maze shells bounce steer computer opponent rival versus biplane jet planes patch patcher hack ROM bring your own cartridge level editor draw mix 1977 4K 8K one or two players 1 player 2 players two-player multiplayer early release early build">
-            <img src="img/twenty-seven-fields.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Tanks: a Combat hack</span>
-            <span class="game-line">Atari's 1977 tank duel, with a computer to play against. Bring your own Combat ROM and the page adds a rival, a title and a menu, and lets you draw mazes and mix the rules of all 27 games. Play it there or save it as a 4K or 8K cartridge.</span>
-          </a>
-          <a class="game" href="https://mind-the-walls.retroverse.studio/patcher.html" data-genre="arcade" data-players="1 2" data-status="early" data-extras="" data-tags="Berzerk robots maze rooms walls shooting chase chaser versus map building patch patcher hack ROM bring your own cartridge 1982 8K one or two players 1 player 2 players two-player multiplayer early release early build">
-            <img src="img/mind-the-walls.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Robots: a Berzerk hack</span>
-            <span class="game-line">Atari's 1982 robot maze, with rooms that stay where they are. Bring your own Berzerk ROM: go back through a door and the room you left is still there, on a map you choose from 9,999. A friend with the other joystick can be the thing that chases you. It adds a title and a menu too. An early test. Play it there or save it as an 8K cartridge.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Keepers: six management games</h3>
-        <p class="group-line">In each you keep a place going, month by month. Each game stands on its own, and they share a way of playing. All six are early builds. <a href="https://keepers.retroverse.studio/">About the series</a>.</p>
-        <div class="games">
-          <a class="game" href="https://keepers.retroverse.studio/arcade/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business video arcade machines coins rent 1981 1983 crash Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-arcade.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Arcade</span>
-            <span class="game-line">A video arcade, 1981 to 1983. Buy machines, empty the coin boxes, fix what breaks, and pay the rent for three years while the crowds come and then go.</span>
-          </a>
-          <a class="game" href="https://keepers.retroverse.studio/junction/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business railway trains tracks country line 1890s slump Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-junction.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Junction</span>
-            <span class="game-line">A country railway, 1890 to 1899. Turn the trains round, choose what each track carries, open new tracks on borrowed money, and keep running through the slump of '93.</span>
-          </a>
-          <a class="game" href="https://keepers.retroverse.studio/paddock/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business dinosaur park zoo animals pens fence visitors 1920s 1930s Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-paddock.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Paddock</span>
-            <span class="game-line">A dinosaur park, 1925 to 1934. Visitors pay to see the animals. Feed them at one end of the pen, mend the fence at the other, and catch the ones that get out.</span>
-          </a>
-          <a class="game" href="https://keepers.retroverse.studio/roadside/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business highway town diner motel cars road bypass 1950s Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-roadside.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Roadside</span>
-            <span class="game-line">A highway town, 1950 to 1959. Build along both sides of the road, serve each car before it drives on, and still be open when the bypass takes the traffic.</span>
-          </a>
-          <a class="game" href="https://keepers.retroverse.studio/island/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business island settlement colony farms harvest houses boats storm drought 1720s Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-island.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Island</span>
-            <span class="game-line">An island settlement, 1720 to 1729. Gather the harvest by hand before it spoils, build houses for the people who come, and get through drought and storms.</span>
-          </a>
-          <a class="game" href="https://keepers.retroverse.studio/airfield/" data-genre="management" data-players="1" data-status="early" data-extras="manual" data-tags="Keepers series simulation sim tycoon business airstrip airport planes hangars runway fuel 1940s 1950s Superchip one player 1 player single player solo early release early build manual instructions report QR code">
-            <img src="img/keepers-airfield.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Airfield</span>
-            <span class="game-line">A country airstrip, 1946 to 1955. Fuel and mend the planes that land, mow the runway, and build hangars and a longer strip before the flying falls away.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Building and strategy</h3>
-        <p class="group-line">Empty land to fill: one town to raise alone, and two games where a rival is building towards you. And one ship, with a loan to pay off.</p>
-        <div class="games games-four">
-          <a class="game" href="https://lot-and-block.retroverse.studio/" data-featured data-genre="building management" data-players="1" data-status="early" data-extras="manual print" data-tags="city builder town planning simulation sim roads lots power tax services fire flood 3D printer tiles box label one or two joysticks second joystick one player 1 player single player solo early release early build manual instructions to print printable report QR code">
-            <img src="img/lot-and-block.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Lot &amp; Block</span>
-            <span class="game-line">A city builder. Lay roads, mark lots and build a power station on empty land, and people build the town if you give them a reason. Tax, four services, fire and flood, on a world of 64 screens. The goal is a city by year 25. One joystick plays the whole game; plug in a second and it becomes a shortcut to the tools, the town office and the survey map. An early build plays in the browser, with a manual, a strategy guide, a book of survey maps, and a box, labels, a poster and models to print.</span>
-          </a>
-          <a class="game" href="https://stake-and-claim.retroverse.studio/" data-genre="strategy" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="turn-based 4X explore expand claim build attack realms land territory fog of war computer rival versus hot seat pass the joystick board game 3D printer 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop report QR code">
-            <img src="img/stake-and-claim.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Stake &amp; Claim</span>
-            <span class="game-line">A small turn-based strategy game. Two realms start in opposite corners of one land and grow towards each other: explore, claim, build and attack, one action a turn, against a rival that plans. An early release plays now in the browser, with a manual and a board-game version to print.</span>
-          </a>
-          <a class="game" href="https://county-seat.retroverse.studio/" data-featured data-genre="strategy building" data-players="1 2" data-status="early" data-extras="manual print tabletop" data-tags="RTS real-time towns houses shops works lots territory border computer rival versus five minutes report card marks turning point replay slide show learn board game comic box labels 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop QR code">
-            <img src="img/county-seat.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">County Seat</span>
-            <span class="game-line">Two rival towns grow towards each other on one screen, in real time. You command nobody: you choose what is built, and the border does the fighting. When a game ends, a report card says why it was won, and the Turning Point Replay shows the board again from around the month the game turned, so you can learn from it. An early release plays now in the browser, for one player against a computer rival or for two, with a manual, a box and labels to print, and a board-game version.</span>
-          </a>
-          <a class="game" href="https://collateral.retroverse.studio/" data-genre="strategy" data-players="1" data-status="now" data-extras="manual print" data-tags="space ship captain trader trading ports cargo jobs bank loan debt turn-based science fiction sci-fi patrol rival cards endings password sound strategy guide box labels poster to print printable 3E one player 1 player single player solo playable now finished manual instructions">
-            <img src="img/collateral.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Collateral</span>
-            <span class="game-line">A 20-minute turn-based strategy game: you captain a small mortgaged ship and its crew on 64 sectors where news travels at the speed of ships. Plot courses across the chart, read four overlays, trade, take jobs, deal with 39 event cards, and outrace rival Captain Sable and the Ledger's patrol to pay off the loan by turn 40. A complete cartridge with Ship's Log codes, sound cues, a manual, a strategy guide, and a box, labels and posters to print.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">On the way</h3>
-        <p class="group-line">Still being built. A dashed card has no finished cartridge yet.</p>
-        <div class="games">
-          <a class="game soon" href="https://twenty-seven-fields.retroverse.studio/#world" data-genre="adventure open-world" data-players="1" data-status="soon" data-extras="" data-tags="Combat 1977 tank helicopter plane driving fields farms town country war story mystery wreck map bell errands one player 1 player single player solo on the way coming soon unfinished">
-            <img src="img/twenty-seven-fields-open-world.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Twenty-Seven Fields</span>
-            <span class="game-line">An open world inspired by Combat, and carrying on from it: the tank duel grown into a country you can cross, where the war starts again every time the bell rings. Our own game, with no ROM to bring. Unfinished: a small test cartridge, with nine places and one errand, plays in Switchbox.</span>
-          </a>
-          <a class="game soon" href="https://mind-the-walls.retroverse.studio/#world" data-genre="adventure open-world" data-players="1" data-status="soon" data-extras="" data-tags="robots building rooms walls maze host guest watchman lamp story mystery map voices speech one player 1 player single player solo on the way coming soon unfinished">
-            <img src="img/mind-the-walls-open-world.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Mind the Walls</span>
-            <span class="game-line">An open world inspired by Berzerk: a building where the robots rebuild every room you leave, and one room that has never changed at all. Our own game, with no ROM to bring. Unfinished: a small test cartridge, with nine rooms and no story yet, plays in Switchbox.</span>
-          </a>
-          <a class="game soon" href="https://cut-and-fill.retroverse.studio/play-tide.html" data-genre="puzzle building" data-players="1" data-status="soon" data-extras="" data-tags="goat goats goatherd cubes blocks isometric dig build sea tide water island world one player 1 player single player solo on the way coming soon unfinished">
-            <img src="img/cut-and-fill.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Cut &amp; Fill</span>
-            <span class="game-line">Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Still finding its shape: the tide test and an earlier look test both play in the browser.</span>
-          </a>
-          <a class="game soon" href="https://mawkin.retroverse.studio/" data-genre="adventure" data-players="1" data-status="soon" data-extras="manual print" data-tags="horror scary frightening ghost monster haunted scarecrow scarecrows field farm farmhouse mist fog night dark key pockets first person sound recorded audio listen headphones blink eyes stealth 3E box labels one player 1 player single player solo on the way coming soon unfinished manual instructions to print printable">
-            <img src="img/mawkin.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Mawkin</span>
-            <span class="game-line">A frightening game in the first person. Hold the button and your eyes are open: you can see it, and it can't move. Let go and you can hear it, and it can. Five scarecrows, one key, and one of them isn't a scarecrow. It needs the sound on. Unfinished: a first test build, with one field, plays in the browser, and more places are to come.</span>
-          </a>
-          <a class="game soon" href="https://sparrow-2600.retroverse.studio/" data-genre="puzzle strategy" data-players="1 2 3 4" data-status="soon" data-extras="" data-tags="mahjong mah-jongg majong tiles solitaire matching pairs table four seats winds dragons bamboo dots characters Hong Kong beginner computer players paddles QuadTari black and white high contrast accessible E7 one player 1 player two players 2 players four players 4 players on the way coming soon unfinished">
-            <img src="img/sparrow-2600.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Sparrow</span>
-            <span class="game-line">Mahjong on one cartridge, two ways. Clear a board of 144 tiles by matching free pairs, or sit at a table of four, where the console fills the empty seats. Every tile can be told by its shape alone. Unfinished: there is no game to play yet, only test cartridges and a mock-up of the screens, the one in this picture.</span>
-          </a>
+        <div class="doors">
+          <a class="door" href="games.html"><span class="door-pic four" data-pool="games"><img src="img/last-spur.png" alt=""><img src="img/dot-and-dash-open-world.png" alt=""><img src="img/piton.png" alt=""><img src="img/wake-diver.png" alt=""></span><span class="door-name">Play a game</span><span class="door-line">48 of them, from a Western to a tarot machine</span></a>
+          <a class="door" href="https://switchbox.retroverse.studio/"><span class="door-pic one"><img src="img/switchbox.jpg" width="640" height="424" alt=""></span><span class="door-name">Switchbox</span><span class="door-line">A living room from about 1977, with the games on its shelves</span></a>
+          <a class="door" href="listen.html"><span class="door-pic four" data-pool="listen"><img src="img/switchbox-radio.jpg" alt=""><img src="img/picture-house.png" alt=""><img src="img/two-voices.png" alt=""><img src="img/third-voice.png" alt=""></span><span class="door-name">Watch and listen</span><span class="door-line">Radio, old films, songs and trailers</span></a>
+          <a class="door" href="change.html"><span class="door-pic four" data-pool="change"><img src="img/title-cart.png" alt=""><img src="img/mind-the-walls.png" alt=""><img src="img/twenty-seven-fields.png" alt=""><img src="img/last-spur.png" alt=""></span><span class="door-name">Change an old cartridge</span><span class="door-line">A title screen for an old game, or a rival for Combat</span></a>
+          <a class="door" href="make.html"><span class="door-pic four" data-pool="make"><img src="img/picture-cart.jpg" alt=""><img src="img/film-to-atari.png" alt=""><img src="img/song-to-atari.jpg" alt=""><img src="img/binary-to-atari.png" alt=""></span><span class="door-name">Make your own</span><span class="door-line">Build a game, or put a photo, film or song on a cartridge</span></a>
+          <a class="door" href="books.html"><span class="door-pic covers" data-pool="books"><img src="img/books/numeron-beginner.jpg" alt=""><img src="img/books/astron-beginner.jpg" alt=""><img src="img/books/arcanon-beginner.jpg" alt=""><img src="img/books/hexon-beginner.jpg" alt=""></span><span class="door-name">Books and guides</span><span class="door-line">9 beginner&rsquo;s books, 16 strategy guides and a course</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section alt" id="listen" aria-labelledby="listen-h">
+    <section class="front front-picks" aria-labelledby="picks-h">
       <div class="container">
-        <p class="kicker">Switchbox</p>
-        <h2 id="listen-h">A living room from about 1977</h2>
-        <article class="feature feature-side" id="switchbox">
-          <a class="feature-img" href="https://switchbox.retroverse.studio/">
-            <img src="img/switchbox.jpg" width="640" height="424" alt="Switchbox: a wood-panelled television, a radio and a console in a living room with patterned wallpaper" loading="lazy">
-          </a>
-          <div class="feature-body">
-            <p>
-              Everything in it works. Take a cartridge off the shelf and play it, listen
-              to the radio, or turn the dial on the television. Nearly every game on this
-              page is on the shelves, and there is room for ROMs of your own.
-            </p>
-            <p class="links">
-              <a class="btn" href="https://switchbox.retroverse.studio/">Open Switchbox</a>
-              <a href="https://switchbox.retroverse.studio/#games">Go straight to the shelves</a>
-            </p>
-          </div>
-        </article>
-
-        <h3 class="group-h">Sit back for a while</h3>
-        <div class="games games-four">
-          <a class="game" href="https://switchbox-radio.retroverse.studio/">
-            <img src="img/switchbox-radio.jpg" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Switchbox Radio</span>
-            <span class="game-line">A song for every game here, day and night, with tunes from the console's own sound chip in between. Every song comes with its words and a link to its game.</span>
-          </a>
-          <a class="game" href="https://picture-house.retroverse.studio/">
-            <img src="img/picture-house.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">The All-Day Picture House</span>
-            <span class="game-line">Old films as 2600 pictures, round the clock, in your browser or a terminal. Everyone watching sees the same moment.</span>
-          </a>
-          <a class="game" href="https://two-voices.retroverse.studio/">
-            <img src="img/two-voices.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Two Voices</span>
-            <span class="game-line">Singalong cartridges, from carols and sea shanties to lullabies. The words come up as the console plays, or you play the tune yourself.</span>
-          </a>
-          <a class="game" href="https://third-voice.retroverse.studio/">
-            <img src="img/third-voice.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Third Voice</span>
-            <span class="game-line">Songs about 2600 cartridges, ours and the classics. Not music from the cartridges, but songs to listen to, free to download with their words.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tools" aria-labelledby="tools-h">
-      <div class="container">
-        <p class="kicker">The workbench</p>
-        <h2 id="tools-h">Make your own</h2>
-        <h3 class="group-h" id="converters">Converters</h3>
-        <p class="group-line">Give one something you already have and see how a 2600 would show it. Your files stay on your computer. <a href="https://2600-goggles.retroverse.studio/">2600 Goggles</a> helps you choose one.</p>
-        <div class="games games-four">
-          <a class="game" href="https://picture-cart.retroverse.studio/">
-            <img src="img/picture-cart.jpg" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Picture Cart</span>
-            <span class="game-line">Your photos on a cartridge: one picture, or an album of up to 16 pages with frames, captions and a title. Add your own song and the pages change in time with it. There is a tutorial, with pictures to practise on.</span>
-          </a>
-          <a class="game" href="https://film-to-atari.retroverse.studio/">
-            <img src="img/film-to-atari.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Film to Atari</span>
-            <span class="game-line">Your own video clip on an ordinary cartridge, with its sound, in the look you pick. Or start with one of eight old films.</span>
-          </a>
-          <a class="game" href="https://song-to-atari.retroverse.studio/">
-            <img src="img/song-to-atari.jpg" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Song to Atari</span>
-            <span class="game-line">Hum a tune or open a MIDI file, and hear it on the console's two sound channels.</span>
-          </a>
-          <a class="game" href="https://binary-to-atari.retroverse.studio/">
-            <img src="img/binary-to-atari.png" width="640" height="424" alt="" loading="lazy">
-            <span class="game-name">Binary to Atari</span>
-            <span class="game-line">Any file, drawn in the console's colours and played through its sound chip.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Workshop tools</h3>
-        <div class="tools">
-        <article class="tool">
-          <figure class="tool-shot shot-wide">
-            <a href="https://cartwright.retroverse.studio/app/">
-              <img src="img/cartwright.png" width="1280" height="800" alt="Cartwright: a sprite editor on the left and a running Atari 2600 game on the right">
-            </a>
-          </figure>
-          <div class="tool-body">
-            <p class="tag">Make a game</p>
-            <h3>Cartwright</h3>
-            <p>
-              Draw two sprites, paint the background, and set rules on
-              "when&nbsp;...&nbsp;then&nbsp;..." cards, with score, lives and sound. Press Play and the
-              game runs on an emulated 2600 beside the editor. Download ROM gives you a
-              real 4K cartridge file for Stella or a flash cartridge.
-            </p>
-            <details class="more">
-              <summary>More, and how to start</summary>
-            <p>
-              When you want more, the Code tab takes batari Basic or assembly. It explains
-              the word under your pointer and tells you if a frame would roll on a real TV.
-            </p>
-            <ol>
-              <li><a href="https://cartwright.retroverse.studio/app/">Open Cartwright</a> in your browser. Nothing to install.</li>
-              <li>Draw a sprite, then paint the screen.</li>
-              <li>Add a rule card, press Play, and click the game to use the arrow keys.</li>
-              <li>Press Download ROM to keep your game.</li>
-            </ol>
-            </details>
-            <p class="status">Early prototype. There is a desktop app for macOS, Windows and Linux, tried on a Mac only.</p>
-            <p class="links">
-              <a class="btn" href="https://cartwright.retroverse.studio/app/">Open Cartwright</a>
-              <a href="https://cartwright.retroverse.studio/">Project page</a>
-              <a href="https://github.com/retroverse-studios/cartwright">Source, GPL-3.0</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="tool">
-          <figure class="tool-shot pixel">
-            <a href="https://heystella.retroverse.studio/play/">
-              <img src="img/hey-stella.png" width="640" height="424" alt="Spell Caster: a purple skull spell flies toward the player's blue wizard">
-            </a>
-          </figure>
-          <div class="tool-body">
-            <p class="tag">Play by voice</p>
-            <h3>Hey Stella</h3>
-            <p>
-              Say "left" and the console sees the joystick pushed left. A small board in the
-              joystick port does the pushing, and a game profile says what each word means
-              in each game. Homebrew authors can go further and receive whole words.
-            </p>
-            <details class="more">
-              <summary>More, and how to start</summary>
-            <p>
-              Spell Caster shows how. An enemy wizard casts a spell and you say the counter
-              before the timer runs out. It runs in your browser.
-            </p>
-            <ol>
-              <li><a href="https://heystella.retroverse.studio/play/">Play Spell Caster</a> by voice in your browser.</li>
-              <li>Try the program with typed words. With Python 3.11 or newer:
-                <pre><code>pipx install "heystella[all]"
-heystella pitfall --input text</code></pre>
-              </li>
-              <li>Build the board from the guide: an ESP32-S3, five transistors and a joystick extension cable.</li>
-            </ol>
-            </details>
-            <p class="status">The software works on a computer. Nobody has built the board yet, and nothing has run on a real console.</p>
-            <p class="links">
-              <a class="btn" href="https://heystella.retroverse.studio/play/">Play Spell Caster</a>
-              <a href="https://heystella.retroverse.studio/">Project page</a>
-              <a href="https://github.com/retroverse-studios/hey-stella">Source, MIT</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="tool">
-          <figure class="tool-shot pixel">
-            <a href="https://hands-on-ai.retroverse.studio/">
-              <img src="img/lab-kit.png" width="640" height="424" alt="A lab room: a triangle of triangles drawn by the chaos game, pink at the top and blue at the bottom, with a count of dots below">
-            </a>
-          </figure>
-          <div class="tool-body">
-            <p class="tag">Build a cartridge of rooms</p>
-            <h3>Atari lab kit</h3>
-            <p>
-              For people who write 6502 assembly. A lab cartridge is a menu and a set of
-              rooms, each room one idea you can play with. The kit gives every room a
-              96 by 80 picture, text, a cursor, the joystick, and a frame that always takes
-              262 lines.
-            </p>
-            <details class="more">
-              <summary>More, and how to start</summary>
-            <p>
-              It comes with a cycle-exact 6507 written in Python, so each room is tested
-              against a model of itself. More than twenty cartridges use it, from the
-              four Hands-on labs to Phosphor Deep, Agar and Please Go On.
-            </p>
-            <ol>
-              <li>Read <a href="https://github.com/retroverse-studios/atari-lab-kit/blob/main/KIT.md">KIT.md</a>, the manual.</li>
-              <li>Copy <code>example/</code>, a whole cartridge in about 300 lines with its test.</li>
-              <li>Run <code>make test</code>. You need dasm, and Python 3 with Pillow.</li>
-            </ol>
-            </details>
-            <p class="status">Cartridges are the 3E format: ROM in 2K slices, with up to 32K of RAM.</p>
-            <p class="links">
-              <a class="btn" href="https://github.com/retroverse-studios/atari-lab-kit">Get the lab kit</a>
-              <a href="https://hands-on-ai.retroverse.studio/">See it in Hands-on AI Lab</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="tool">
-          <figure class="tool-shot">
-            <a href="https://cartographer.retroverse.studio/">
-              <img src="img/cartographer.png" width="640" height="424" alt="A room of Stella Was Alone with two lines drawn over it, orange and green, showing the way each shape took to its light">
-            </a>
-          </figure>
-          <div class="tool-body">
-            <p class="tag">Test a game</p>
-            <h3>Cartographer</h3>
-            <p>
-              Give it a cartridge file and it plays the game by itself. It finds the
-              controls, searches for a way through, and checks every frame is 262 lines
-              long. It can then play the same moves in a second emulator to see if the
-              two agree.
-            </p>
-            <details class="more">
-              <summary>More, and how to start</summary>
-            <p>
-              It finished all ten rooms of Stella Was Alone in one run. You tell it which
-              bytes of memory matter and what counts as finishing, and it looks for a route.
-            </p>
-            <ol>
-              <li><a href="https://cartographer.retroverse.studio/">Watch the ten routes</a> on its page.</li>
-              <li>Install it from the source. You need Node 22 or later.</li>
-              <li>Play back the Stella Was Alone run that comes with it.</li>
-            </ol>
-            </details>
-            <p class="status">A command line tool, joystick games only. It stops at the first route it finds, which is not the shortest.</p>
-            <p class="links">
-              <a class="btn" href="https://cartographer.retroverse.studio/">See what it found</a>
-              <a href="https://github.com/retroverse-studios/cartographer">Source, MIT</a>
-            </p>
-          </div>
-        </article>
-        </div>
-
-        <h3 class="group-h">Patchers</h3>
-        <p class="group-line">Each changes a game, in your browser. The first three work on your own ROM, and go on working offline if you download the page.</p>
-        <div class="games games-four">
-          <a class="game" href="https://title-cart.retroverse.studio/">
-            <span class="game-name">Title Cart</span>
-            <span class="game-line">For almost any 2K or 4K game. Add a title and a menu for the console's switches, then play it or save it.</span>
-          </a>
-          <a class="game" href="https://mind-the-walls.retroverse.studio/patcher.html">
-            <span class="game-name">Robots: a Berzerk hack</span>
-            <span class="game-line">For Berzerk. Choose the title and its colours, one of 9,999 buildings, the doors and the second player, then play it or save it.</span>
-          </a>
-          <a class="game" href="https://twenty-seven-fields.retroverse.studio/combat-patcher.html">
-            <span class="game-name">Tanks: a Combat hack</span>
-            <span class="game-line">For Combat. Add a computer opponent and a title, draw your own mazes and mix the rules, then play it or save it.</span>
-          </a>
-          <a class="game" href="https://hack-kit.retroverse.studio/">
-            <span class="game-name">Hack Kit</span>
-            <span class="game-line">For two of our own games, Last Spur and Dot &amp; Dash, with no ROM to bring. Change the colours, the money or the clock, then play it or save it.</span>
-          </a>
-        </div>
-
-        <h3 class="group-h">Coming soon</h3>
-        <div class="games">
-          <a class="game soon" href="https://github.com/retroverse-studios/lockstep">
-            <span class="game-name">Lockstep</span>
-            <span class="game-line">How to build a 2600 game with a Python model beside it, and test the cartridge against the model move by move. An outline so far.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="fit" aria-labelledby="fit-h">
-      <div class="container">
-        <p class="kicker">How they fit</p>
-        <h2 id="fit-h">They meet at the ROM</h2>
-        <p class="lead">
-          Each tool works on its own, and they share one cartridge file.
-        </p>
-        <div class="flow" role="img" aria-label="Cartwright and the lab kit each make a ROM. A ROM plays in Stella, in a browser, or on a console. Hey Stella turns words into joystick moves for any of them.">
-          <div class="flow-col">
-            <div class="box">Cartwright</div>
-            <div class="box">Atari lab kit</div>
-          </div>
-          <div class="arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-col">
-            <div class="box box-rom">ROM</div>
-          </div>
-          <div class="arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-col">
-            <div class="box">Stella</div>
-            <div class="box">A browser</div>
-            <div class="box">A real console</div>
-          </div>
-          <div class="arrow arrow-back" aria-hidden="true">&larr;</div>
-          <div class="flow-col">
-            <div class="box box-voice">Hey Stella</div>
-          </div>
-        </div>
-        <ul class="fit-notes">
-          <li>Cartwright and the lab kit both end in an ordinary cartridge file.</li>
-          <li>That file plays in the Stella emulator, in a web page, or on a console through a flash cartridge.</li>
-          <li>Cartographer takes the same file and plays it by itself, to test it.</li>
-          <li>Hey Stella sits between the player and Stella, a browser or a console, and turns words into joystick moves.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="reports" aria-labelledby="reports-h">
-      <div class="container">
-        <p class="kicker">At the end of a game</p>
-        <h2 id="reports-h">Finish the game, keep the story</h2>
-        <article class="feature feature-wide">
-          <a class="feature-img" href="https://reports.retroverse.studio/">
-            <img src="img/reports.jpg" width="1800" height="450" alt="Five reports side by side: a voyage across the stars, an old map of an island, a winner's certificate, a postcard from Roadside and a hero's gravestone" loading="lazy">
-          </a>
-          <div class="feature-body">
-            <p>
-              In sixteen of the games, ask for the report when it is over and the television
-              draws a QR code. Point your phone at it, and the game you just played opens as
-              a report: your town growing year by year, the chart of your voyage, a gravestone
-              for your hero, or a certificate for whoever won the party.
-            </p>
-            <p>
-              Give it a name, print it, or send a friend the link. Everything is inside the
-              code itself, so there is no account to make and nothing goes to a server.
-            </p>
-            <p class="links">
-              <a class="btn" href="https://reports.retroverse.studio/">See the reports</a>
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section alt" id="read" aria-labelledby="read-h">
-      <div class="container">
-        <p class="kicker">The book</p>
-        <h2 id="read-h">Read, learn or replay</h2>
-        <div class="features features-three">
-          <article class="feature feature-book">
-            <a class="feature-img" href="https://michael-borck.github.io/design-the-game-direct-ai/">
-              <img src="img/book.jpg" width="640" height="914" alt="The cover of Design the Game, Direct the AI" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Web book &middot; draft</p>
-              <h3>Design the Game, Direct the AI</h3>
-              <p>
-                You can describe a 2600 game in plain words and get back a ROM that runs.
-                This book is about what to ask for, and how to tell whether the result is
-                any good. The cartridges on this page are the case files.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://michael-borck.github.io/design-the-game-direct-ai/">Read the draft</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img feature-paint" href="https://first-cartridge.retroverse.studio/">
-              <img src="img/first-cartridge.jpg" width="1200" height="686" alt="Painting: a small red ghost floats out of a cartridge with a blank label and looks, worried, at an empty exercise book" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Free course &middot; coming soon</p>
-              <h3>First Cartridge</h3>
-              <p>
-                Make a small 2600 game with the help of AI, one round at a time, and learn
-                to judge what comes back. The lessons are being written. The game they
-                start from is ready to play.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://first-cartridge.retroverse.studio/">Meet the ghost</a>
-              </p>
-            </div>
-          </article>
-          <article class="feature">
-            <a class="feature-img" href="https://worlds.retroverse.studio/">
-              <img src="img/worlds.jpg" width="1200" height="733" alt="A painted map of islands in a blue sea, one island for each world" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="tag">Fan project</p>
-              <h3>Cartridge Worlds</h3>
-              <p>
-                Cartridges from 1977 to the 1980s, played in a new order so that together
-                they tell one story. There is nothing to download. You bring the
-                cartridges.
-              </p>
-              <p class="links">
-                <a class="btn" href="https://worlds.retroverse.studio/">Open the map</a>
-              </p>
-            </div>
-          </article>
+        <p class="picks-h"><span id="picks-h">Four to start with</span> <button class="picks-more" id="picks-more" type="button" hidden>Another four</button></p>
+        <div class="picks" id="picks">
+          <a class="pick" href="https://last-spur.retroverse.studio/"><img src="img/last-spur.png" width="640" height="424" alt=""><span class="pick-name">Last Spur</span><span class="pick-line">An open-world Western for the 2600.</span></a>
+          <a class="pick" href="https://wake-diver.retroverse.studio/"><img src="img/wake-diver.png" width="640" height="424" alt=""><span class="pick-name">Wake Diver</span><span class="pick-line">A first-person salvage game.</span></a>
+          <a class="pick" href="https://lot-and-block.retroverse.studio/"><img src="img/lot-and-block.png" width="640" height="424" alt=""><span class="pick-name">Lot &amp; Block</span><span class="pick-line">A city builder.</span></a>
+          <a class="pick" href="https://county-seat.retroverse.studio/"><img src="img/county-seat.png" width="640" height="424" alt=""><span class="pick-name">County Seat</span><span class="pick-line">Two rival towns grow towards each other on one screen, in real time.</span></a>
         </div>
       </div>
     </section>
@@ -828,6 +135,7 @@ heystella pitfall --input text</code></pre>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="footer">
@@ -836,7 +144,7 @@ heystella pitfall --input text</code></pre>
         Made by <a href="https://retroverse.studio/">RetroVerse Studios</a> in Perth,
         Western Australia. This page's source is
         <a href="https://github.com/retroverse-studios/2600">on GitHub</a>, MIT licence.
-        The trailers are also <a href="https://www.youtube.com/@RetroVerse2600">on YouTube</a>, a new one each week.
+        The trailers are also <a href="https://www.youtube.com/@RetroVerse2600">on YouTube</a>, two new ones each week.
       </p>
       <p class="fine">
         Atari and Atari 2600 are trademarks of their owner. Stella is also the name of an
@@ -844,141 +152,7 @@ heystella pitfall --input text</code></pre>
       </p>
     </div>
   </footer>
-  <script>
-  // Find a game: the search box and the chips above the game cards.
-  // With scripts off the form stays hidden and every card shows.
-  (function () {
-    var form = document.getElementById('finder');
-    if (!form) return;
-    var box = document.getElementById('finder-q');
-    var count = document.getElementById('finder-count');
-    var clear = form.querySelector('.finder-clear');
-    var chips = [].slice.call(form.querySelectorAll('.chip[aria-pressed]'));
-    var section = document.getElementById('games');
-    var grids = [].slice.call(section.querySelectorAll('.games'));
-    function norm(t) {
-      return (' ' + t + ' ').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ');
-    }
-    var cards = [].slice.call(section.querySelectorAll('.game')).map(function (el) {
-      var d = el.dataset;
-      return {
-        el: el,
-        text: norm(el.textContent + ' ' + (d.tags || '') + ' ' + (d.genre || '')),
-        grid: el.parentNode,
-        genre: (d.genre || '').split(' '),
-        players: (d.players || '').split(' '),
-        extras: (d.extras || '').split(' '),
-        status: d.status || ''
-      };
-    });
-    function pressed(key) {
-      return chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true' && c.dataset[key]; })
-                  .reduce(function (all, c) { return all.concat(c.dataset[key].split(' ')); }, []);
-    }
-    // A long group shows three cards, the finished ones first, and a button for the rest.
-    // A search or a chip looks through all of them.
-    var SHOWN = 3, FOLD_OVER = 4;
-    var folds = grids.map(function (grid) {
-      var own = cards.filter(function (c) { return c.grid === grid; });
-      if (own.length <= FOLD_OVER) return null;
-      var first = own.filter(function (c) { return c.status === 'now'; })
-        .concat(own.filter(function (c) { return c.status !== 'now'; })).slice(0, SHOWN);
-      var rest = own.filter(function (c) { return first.indexOf(c) === -1; });
-      var more = document.createElement('button');
-      more.type = 'button'; more.className = 'chip see-all';
-      more.textContent = 'See all ' + own.length;
-      var fold = { rest: rest, more: more, open: false };
-      more.addEventListener('click', function () {
-        fold.open = true;
-        apply();
-        rest[0].el.focus();
-      });
-      grid.insertAdjacentElement('afterend', more);
-      return fold;
-    }).filter(Boolean);
-    // Each word typed must start a word on the card. A bare number must be a whole word, so 2 does not find 2600.
-    function apply() {
-      var words = norm(box.value).split(' ').filter(Boolean);
-      var genres = pressed('genre'), players = pressed('players'), extras = pressed('extras'), status = pressed('status');
-      var filtering = words.length || genres.length || players.length || extras.length || status.length;
-      var shown = 0;
-      cards.forEach(function (c) {
-        var ok = words.every(function (w) { return c.text.indexOf(' ' + w + (/^[0-9]+$/.test(w) ? ' ' : '')) !== -1; })
-          && (!genres.length || genres.some(function (g) { return c.genre.indexOf(g) !== -1; }))
-          && players.every(function (p) { return c.players.indexOf(p) !== -1; })
-          && extras.every(function (x) { return c.extras.indexOf(x) !== -1; })
-          && status.every(function (x) { return c.status === x; });
-        c.el.hidden = !ok;
-        if (ok) shown++;
-      });
-      folds.forEach(function (f) {
-        var folded = !filtering && !f.open;
-        f.more.hidden = !folded;
-        if (folded) f.rest.forEach(function (c) { c.el.hidden = true; });
-      });
-      grids.forEach(function (g) {
-        var empty = !g.querySelector('.game:not([hidden])');
-        g.hidden = empty;
-        var line = g.previousElementSibling, head = line && line.previousElementSibling;
-        if (line && line.classList.contains('group-line')) line.hidden = empty;
-        if (head && head.classList.contains('group-h')) head.hidden = empty;
-      });
-      clear.hidden = !filtering;
-      count.textContent = !filtering ? '' : shown === 0 ? 'No game matches. Try fewer words or filters.'
-        : shown + ' of ' + cards.length + (cards.length === 1 ? ' game' : ' games');
-    }
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        apply();
-      });
-    });
-    box.addEventListener('input', apply);
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
-    form.addEventListener('reset', function () {
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-      setTimeout(apply, 0);
-    });
-    form.hidden = false;
-    apply();
-
-    // Surprise me: a game that is ready to play.
-    function any(list) { return list[Math.floor(Math.random() * list.length)]; }
-    document.getElementById('surprise').addEventListener('click', function () {
-      location.href = any(cards.filter(function (c) { return (c.status === 'now' || c.status === 'early') && c.genre[0]; })).el.href;
-    });
-
-    // Four to start with: finished games, or marked data-featured, one from a group, new each visit.
-    // With scripts off, the four written in the page stay.
-    var picks = document.getElementById('picks'), again = document.getElementById('picks-more'), last = [];
-    var ready = cards.filter(function (c) { return c.status === 'now' || c.el.hasAttribute('data-featured'); });
-    function deal() {
-      var four = [], pool = ready.filter(function (c) { return last.indexOf(c) === -1; });
-      while (four.length < 4 && pool.length) {
-        var c = any(pool);
-        four.push(c);
-        pool = pool.filter(function (o) { return o.grid !== c.grid; });
-      }
-      last = four;
-      picks.textContent = '';
-      four.forEach(function (c) {
-        var a = document.createElement('a'), img = document.createElement('img');
-        a.className = 'pick'; a.href = c.el.href;
-        img.src = c.el.querySelector('img').getAttribute('src'); img.width = 640; img.height = 424; img.alt = '';
-        a.appendChild(img);
-        [['pick-name', c.el.querySelector('.game-name').textContent],
-         ['pick-line', c.el.querySelector('.game-line').textContent.split(/(?<=[.!?]) /)[0]]].forEach(function (p) {
-          var s = document.createElement('span');
-          s.className = p[0]; s.textContent = p[1];
-          a.appendChild(s);
-        });
-        picks.appendChild(a);
-      });
-    }
-    again.addEventListener('click', deal);
-    again.hidden = false;
-    deal();
-  })();
-  </script>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

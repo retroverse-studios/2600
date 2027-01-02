@@ -1,0 +1,8 @@
+[
+  {"name": "Switchbox", "line": "A living room from about 1977. Take a cartridge off the shelf and play it, listen to the radio, or turn the dial on the television.", "href": "https://switchbox.retroverse.studio/", "img": "img/switchbox.jpg", "kind": "Switchbox", "tags": "shelf shelves television TV"},
+  {"name": "Game reports", "line": "The game you just played, as a report on your phone.", "href": "https://reports.retroverse.studio/", "img": "img/reports.jpg", "kind": "Games", "tags": "QR code phone"},
+  {"name": "2600 Goggles", "line": "See what you have as a 2600 would show it, and choose a converter.", "href": "https://2600-goggles.retroverse.studio/", "img": "", "kind": "Make your own", "tags": "convert converter photo film song file"},
+  {"name": "Design the Game, Direct the AI", "line": "A web book, in draft: what to ask for, and how to tell whether the result is any good.", "href": "https://michael-borck.github.io/design-the-game-direct-ai/", "img": "img/book.jpg", "kind": "Book", "tags": "learn make read"},
+  {"name": "First Cartridge", "line": "A free course in making a small 2600 game with the help of AI. Coming soon.", "href": "https://first-cartridge.retroverse.studio/", "img": "img/first-cartridge.jpg", "kind": "Course", "tags": "learn make lessons book"},
+  {"name": "Cartridge Worlds", "line": "Cartridges from 1977 to the 1980s, played in a new order so that together they tell one story.", "href": "https://worlds.retroverse.studio/", "img": "img/worlds.jpg", "kind": "Fan project", "tags": "classic classics stories map"}
+]
