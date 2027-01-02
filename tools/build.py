@@ -126,7 +126,7 @@ for name, (title, about) in PAGES.items():
 J = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
 slim = [{k: v for k, v in g.items() if k not in ("genre", "size")} for g in games]
 out["data.js"] = "// Made by tools/build.py from _src/.\n" + "".join(f"window.{k} = {J(v)};\n" for k, v in (("RV_GAMES", slim), ("RV_OTHERS", others), ("RV_CATS", CATS), ("RV_POOLS", pools)))
-out["bar.js"] = "// Made by tools/build.py from _src/bar.js and _src/games.json.\n" + (SRC / "bar.js").read_text(encoding="utf-8").replace("/*GAMES*/[]", J([[g["href"], g["cats"]] for g in games if g["status"] != "soon"]))
+out["bar.js"] = "// Made by tools/build.py from _src/bar.js and _src/games.json.\n" + (SRC / "bar.js").read_text(encoding="utf-8").replace("/*GAMES*/[]", J([[g["href"], g["cats"], *([1] if g["status"] == "soon" else [])] for g in games]))
 out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in ["", *(f"{n}.html" for n in PAGES if n != "index"), "trailers.html"]) + "</urlset>\n"
 
 if sys.argv[1:] == ["check"]:

@@ -10,8 +10,10 @@
   // A site with several games has a page for each. The front page of such a site stands for all of them.
   var here = host.filter(function (g) { var u = place(g); return u.pathname !== '/' && at.indexOf(u.hostname + u.pathname) === 0; });
   if (!here.length) here = host;
-  var cats = here.reduce(function (all, g) { return all.concat(g[1]); }, []);
-  var like = GAMES.filter(function (g) { return here.indexOf(g) < 0 && (!cats.length || g[1].some(function (c) { return cats.indexOf(c) >= 0; })); });
+  // The front page of a series is not a game, so it says what it is like.
+  var SERIES = { 'fortune.retroverse.studio': ['Fortune Machines'], 'hands-on-labs.retroverse.studio': ['Hands-on labs'] };
+  var cats = here.reduce(function (all, g) { return all.concat(g[1]); }, SERIES[location.hostname] || []);
+  var like = GAMES.filter(function (g) { return !g[2] && here.indexOf(g) < 0 && (!cats.length || g[1].some(function (c) { return cats.indexOf(c) >= 0; })); });
   var bar = document.createElement('div'), root = bar.attachShadow({ mode: 'open' });
   bar.id = 'rv2600-bar';
   root.innerHTML = '<style>:host{display:block;position:relative;z-index:1}@media print{:host{display:none}}' +
@@ -22,4 +24,9 @@
   var next = root.querySelector('.n');
   if (like.length) next.href = like[Math.floor(Math.random() * like.length)][0]; else next.remove();
   document.body.insertBefore(bar, document.body.firstChild);
+  // Some pages float their own menu over the picture at the top. It moves down by the height of the bar.
+  document.querySelectorAll('header, nav').forEach(function (e) {
+    var c = getComputedStyle(e);
+    if (c.position === 'absolute' && c.top === '0px' && (!e.offsetParent || e.offsetParent === document.body)) e.style.top = bar.offsetHeight + 'px';
+  });
 })();
