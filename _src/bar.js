@@ -1,19 +1,29 @@
-// The slim bar at the top of a game's own page. One line on the page loads it:
+// The slim bar at the top of a page on one of our sites. One line on the page loads it:
 //   <script src="https://2600.retroverse.studio/bar.js" defer></script>
-// It knows the game from the page's address. Without scripts, or offline, there is no bar.
+// It knows the game or tool from the page's address. Without scripts, or offline, there is no bar.
+// Pages that allow no outside scripts carry the same links in their own HTML: see "The slim bar" in the README.
 (function () {
   if (window.top !== window || document.getElementById('rv2600-bar')) return;
-  var HUB = 'https://2600.retroverse.studio/', GAMES = /*GAMES*/[];
-  var at = location.hostname + location.pathname;
-  function place(g) { return new URL(g[0]); }
-  var host = GAMES.filter(function (g) { return place(g).hostname === location.hostname; });
-  // A site with several games has a page for each. The front page of such a site stands for all of them.
-  var here = host.filter(function (g) { var u = place(g); return u.pathname !== '/' && at.indexOf(u.hostname + u.pathname) === 0; });
-  if (!here.length) here = host;
-  // The front page of a series is not a game, so it says what it is like.
-  var SERIES = { 'fortune.retroverse.studio': ['Fortune Machines'], 'hands-on-labs.retroverse.studio': ['Hands-on labs'] };
-  var cats = here.reduce(function (all, g) { return all.concat(g[1]); }, SERIES[location.hostname] || []);
-  var like = GAMES.filter(function (g) { return !g[2] && here.indexOf(g) < 0 && (!cats.length || g[1].some(function (c) { return cats.indexOf(c) >= 0; })); });
+  var HUB = 'https://2600.retroverse.studio/', GAMES = /*GAMES*/[], OTHERS = /*OTHERS*/[];
+  // Front pages that stand for a series or a tool, not for a game.
+  var FRONTS = { 'fortune.retroverse.studio/': 'Fortune Machines', 'hands-on-labs.retroverse.studio/': 'Hands-on labs', 'heystella.retroverse.studio/': 'make' };
+  var name = location.hostname, at = name + location.pathname.replace(/index\.html$/, '');
+  function on(list) { return list.filter(function (g) { return new URL(g[0]).hostname === name; }); }
+  function find() {
+    if (FRONTS[at]) return [[location.href, [FRONTS[at]]]];
+    // A game's report is at reports.retroverse.studio/its-name/, and its own page is its-name.retroverse.studio or ends in /its-name/.
+    if (name === 'reports.retroverse.studio') {
+      var game = location.pathname.split('/')[1];
+      return game ? GAMES.filter(function (g) { return g[0].indexOf('/' + game + '.') > 0 || g[0].indexOf('/' + game + '/') > 0; }) : [];
+    }
+    // A site with several games has a page for each. The front page of such a site stands for all of them.
+    var all = on(GAMES), one = all.filter(function (g) { var u = new URL(g[0]); return u.pathname !== '/' && at.indexOf(u.hostname + u.pathname) === 0; });
+    return one.length ? one : all.length ? all : on(OTHERS);
+  }
+  var here = find(), kinds = here.reduce(function (all, g) { return all.concat(g[1]); }, []);
+  var like = GAMES.concat(OTHERS).filter(function (g) {
+    return !g[2] && here.indexOf(g) < 0 && (g[1][0] in { listen: 1, make: 1, change: 1 } ? new URL(g[0]).hostname !== name : true) && g[1].some(function (k) { return kinds.indexOf(k) >= 0; });
+  });
   var bar = document.createElement('div'), root = bar.attachShadow({ mode: 'open' });
   bar.id = 'rv2600-bar';
   root.innerHTML = '<style>:host{display:block;position:relative;z-index:1}@media print{:host{display:none}}' +

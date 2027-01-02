@@ -48,7 +48,7 @@ GitHub Pages serves the top of the repo. To try it first, open `index.html` in a
 | `_src/search.json` | Things the search should find that have no card in a list |
 | `_src/pages/` | The words of each page, with slots such as `{{cards games}}` that the build fills |
 | `_src/nav.html`, `_src/footer.html` | The menu and the footer. After a change to the menu, run `python3 tools/gallery.py` in Trailerwright too |
-| `_src/bar.js` | The slim bar for the games' own pages |
+| `_src/bar.js`, `_src/bar.json`, `_src/bar-plain.html` | The slim bar for our other sites |
 | `site.js`, `styles.css` | The search, the shuffle and filters, and the look. No outside fonts or scripts |
 
 The build writes the pages in the table at the top, `data.js`, `bar.js` and `sitemap.xml`. Do not edit those by hand.
@@ -75,11 +75,13 @@ With scripts off, every card shows in the order of the list, and the search is h
 
 ## The slim bar
 
-`bar.js` puts a thin bar at the top of a game's own page, with links to this site, to all the games and to another game in the same category. One line on the page loads it:
+`bar.js` puts a thin bar at the top of a page on one of our other sites, with links to this site, to all the games, and to another game or tool of the same kind. One line on the page loads it:
 
     <script src="https://2600.retroverse.studio/bar.js" defer></script>
 
-It knows the game from the page's address, so the line is the same everywhere. It does not print, and a page opened offline goes without it.
+It knows the game or tool from the page's address, so the line is the same everywhere. It does not print, and a page opened offline goes without it. `_src/bar.json` lists the sites it should know that have no card in the other lists.
+
+Some pages allow no outside scripts, because people open their own files there: Picture Cart, Song to Atari, Binary to Atari, Title Cart, and the Tanks and Robots patchers. Cartwright's page is left without one too, because Cartwright keeps people's AI keys in the browser. They carry the bar as plain HTML, from `_src/bar-plain.html`. Its last link goes to `make.html` or `change.html`.
 
 ## The hero painting
 
