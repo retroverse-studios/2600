@@ -23,6 +23,7 @@
   {"shelf": "played", "title": "Ten Towns", "game": "Lot & Block", "href": "https://lot-and-block.retroverse.studio/towns.html", "img": "img/books/lot-block-played.jpg"},
   {"shelf": "guide", "title": "Which track?", "game": "Points & Crossings", "href": "https://points-and-crossings.retroverse.studio/guide.html", "img": "img/books/points-crossings-guide.jpg"},
   {"shelf": "guide", "title": "Captain's Strategy Guide", "game": "Long Haul", "href": "https://long-haul.retroverse.studio/strategy-guide.html", "img": "img/books/long-haul-guide.jpg"},
+  {"shelf": "guide", "title": "Captain's Almanac", "game": "Collateral", "href": "https://collateral.retroverse.studio/strategy-guide.html", "img": "img/books/collateral-guide.jpg"},
   {"shelf": "guide", "title": "A strategy guide", "game": "Lot & Block", "href": "https://lot-and-block.retroverse.studio/strategy.html", "img": "img/lot-and-block.png"},
   {"shelf": "hint", "title": "The Frontier Hint Book", "game": "Last Spur", "href": "https://last-spur.retroverse.studio/hint-book.html", "img": "img/books/last-spur-hint.jpg"},
   {"shelf": "hint", "title": "ORRY's Sealed Hint Book", "game": "Long Haul", "href": "https://long-haul.retroverse.studio/hint-book.html", "img": "img/books/long-haul-hint.jpg"},
